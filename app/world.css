@@ -1,0 +1,589 @@
+/* V30. Use continuous edges at fractional CSS widths instead of stretching tiny corner sprites. */
+.quest {
+  --paper30: #fff0d6;
+  --umber30: #663e32;
+  --pine30: #134d4c;
+  --cut30: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 2px,
+    calc(100% - 2px) 2px,
+    calc(100% - 2px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 2px) calc(100% - 4px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 4px) calc(100% - 2px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 2px),
+    2px calc(100% - 2px),
+    2px calc(100% - 4px),
+    0 calc(100% - 4px),
+    0 4px,
+    2px 4px,
+    2px 2px,
+    4px 2px
+  );
+}
+.quest
+  :is(
+    .q-panel.lobby6,
+    .q-panel.map,
+    .q-panel.shop,
+    .q-panel.event,
+    .q-panel.reward,
+    .q-modal .inside6,
+    .q-stage,
+    .q-nav
+  )
+  :is(
+    .path-grid button,
+    .mode-list button,
+    .line-choice,
+    .nav16 button,
+    .q-tools > span,
+    .codex-nav12,
+    .asc-cycle13,
+    .seed-toggle13,
+    .tiles28 button,
+    .switcher button,
+    .preview9 button,
+    .q-hero > button,
+    .map-bar-btns10 button
+  ) {
+  --edge30: #d4a37a;
+  --fill30: var(--paper30);
+  --lip30: #c88e64;
+  --glint30: #fff9e9;
+  border-image: none !important;
+  border: 1px solid var(--edge30) !important;
+  border-radius: 5px !important;
+  background: var(--fill30) !important;
+  color: #42221d !important;
+  filter: none !important;
+  box-shadow:
+    inset 0 2px var(--glint30),
+    inset 0 -3px var(--lip30) !important;
+  text-shadow: none !important;
+  min-width: 0;
+}
+.quest .q-panel.lobby6 .path-grid button {
+  padding: 4px 2px 5px;
+  gap: 1px;
+  min-height: 56px;
+}
+.quest .q-panel.lobby6 .path-grid button b {
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.quest .q-panel.lobby6 .path-grid button[aria-pressed="true"] {
+  --edge30: #ffc550;
+  --fill30: linear-gradient(180deg, #fff4c6, #ffd575);
+  --glint30: #fffcd9;
+  --lip30: #df912f;
+  box-shadow:
+    inset 0 0 0 2px #f3b641,
+    inset 0 -4px #b96621 !important;
+}
+.quest .q-panel.lobby6 .path-grid button[aria-pressed="true"] svg {
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  background: #6f4026;
+  color: #ffe58c;
+  border-radius: 3px;
+  padding: 2px;
+}
+.quest .q-panel.lobby6 .mode-list button[aria-pressed="true"],
+.quest .q-modal .inside6 .folio28 .tiles28 button[aria-pressed="true"],
+.quest .q-modal .inside6 .switcher button[aria-pressed="true"],
+.quest .q-stage .q-start .preview9 button[aria-pressed="true"],
+.quest .q-panel.map .hub27 button.work-link27 {
+  --edge30: #48857a;
+  --fill30: var(--pine30);
+  --lip30: #092f32;
+  --glint30: #367c70;
+  color: #fff6cc !important;
+}
+.quest :is(.mode-list, .preview9, .switcher, .tiles28) button[aria-pressed="true"] :is(span, b, small) {
+  color: #fff6dc !important;
+  text-shadow: none !important;
+}
+.quest .q-panel .map-list .map-card10:is(.elite, .trial, .boss),
+.quest .q-panel.reward .card9-2 {
+  --fill30: #ffdf94;
+  --edge30: #edb153;
+  --glint30: #fff3bd;
+  --lip30: #da963f;
+}
+.quest .q-panel .map-list .map-card10:is(.camp, .shrine, .shop),
+.quest .q-panel.reward .card9-0 {
+  --fill30: #def4e7;
+  --edge30: #8bbfae;
+  --glint30: #f5fffa;
+  --lip30: #89b7a5;
+}
+.quest .q-panel .map-list .map-card10[data-underway],
+.quest .q-panel.reward .card9-1 {
+  --fill30: #f0e1ff;
+  --edge30: #cd9fef;
+  --glint30: #fff6ff;
+  --lip30: #b28fcf;
+}
+.quest .q-panel.map .map-list .map-card10 .underground30 {
+  color: #672687 !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.quest .q-panel.map .map-list .map-card10 {
+  padding: 8px 10px 10px;
+  line-height: 1.45;
+}
+.quest .q-panel.map .map-head10 b {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.quest .q-panel.map .map-card10 .map-head10 .lane-pill10 {
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+.quest .q-stage .preview9 {
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  gap: 3px;
+  padding: 0;
+}
+.quest .q-stage .preview9 button {
+  min-width: 0;
+  line-height: 1.4;
+  padding-block: 4px 6px;
+}
+.quest .q-stage .q-start .q-start-power,
+.quest .q-stage .q-hero,
+.quest .q-panel .lobby-preview12 {
+  border-radius: 5px !important;
+  background: #ffebcd !important;
+  box-shadow:
+    inset 0 2px #fffbdf,
+    inset 0 -3px #c99160 !important;
+}
+.quest .q-stage .q-hero .player-row > img.hud-px17 {
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  image-rendering: pixelated;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+}
+.quest .q-stage .q-hero .player-row {
+  align-items: center;
+  gap: 4px;
+}
+.quest .q-stage .q-hero > button {
+  min-width: 44px;
+}
+.quest .q-panel .q-title {
+  gap: 12px;
+  white-space: nowrap;
+}
+.quest .q-panel .q-title i {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffc570);
+}
+.quest .q-panel .q-title i:last-child {
+  transform: scaleX(-1);
+}
+.quest .q-panel .q-title i::after {
+  height: 6px;
+  width: 6px;
+  transform: rotate(45deg);
+  background: #ffd788;
+}
+.quest .q-panel .route-heading .recipe-link {
+  border: 1px solid #bf8a64 !important;
+  border-radius: 4px;
+  background: #482c40 !important;
+  color: #fff0ce !important;
+}
+.quest .q-panel .main-action,
+.quest .q-modal .inside6 .main-action {
+  border-image: none !important;
+  background: linear-gradient(#ffe8a1, #ffcd62) !important;
+  border: 2px solid #914b25 !important;
+  border-radius: 6px !important;
+  min-height: 48px;
+  padding: 8px 10px 10px;
+  color: #442516 !important;
+  box-shadow:
+    inset 0 2px #fff5c6,
+    inset 0 -4px #e39a39 !important;
+  filter: none !important;
+}
+.quest.quest-home .q-panel.lobby6 > button.main-action {
+  position: relative;
+  bottom: auto;
+  z-index: auto;
+  border-width: 2px !important;
+}
+.quest .q-panel.lobby6 .mode-list,
+.quest .q-panel.lobby6 .path-grid {
+  gap: 6px;
+}
+.quest .q-panel.lobby6 button:focus-visible,
+.quest .q-panel.map button:focus-visible {
+  outline: 2px solid #8bfade;
+  outline-offset: 1px;
+}
+.quest .q-modal:has(.folio28) {
+  border: 2px solid #855137 !important;
+  background: #ffe9c9 !important;
+  border-radius: 7px !important;
+  box-shadow:
+    inset 0 0 0 3px #fffbdf,
+    0 5px #48252b !important;
+}
+.quest .q-modal .inside6 .folio28 .focused28 {
+  border: 0;
+  border-left: 4px solid #d69341;
+  border-radius: 4px;
+  padding: 8px 12px;
+  gap: 10px;
+}
+.quest .q-modal .inside6 .folio28 .focused28 img {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+.quest .q-modal .folio28 .search28 {
+  gap: 6px;
+}
+.quest .q-modal .folio28 .search28 :is(input, select) {
+  border: 1px solid #c2885c !important;
+  background-color: #fff8e8 !important;
+  color: #45291c !important;
+  color-scheme: light;
+  box-shadow: none !important;
+}
+.quest .q-modal .folio28 .search28 input::placeholder {
+  color: #816351;
+  opacity: 1;
+}
+.quest .q-modal .inside6 .folio28 .tiles28 button {
+  justify-content: center;
+  padding: 7px 3px 9px;
+  gap: 4px;
+  min-height: 78px;
+}
+.quest .q-modal .inside6 .folio28 .tiles28 button img {
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+.quest .q-modal .inside6 .folio28 .tiles28 button[aria-pressed="true"] {
+  --lip30: #eab443;
+}
+.quest .q-modal .folio28 .tiles28 {
+  padding: 1px 2px 5px;
+  grid-template-columns: repeat(auto-fit, minmax(min(94px, 31%), 1fr));
+}
+.quest .q-modal .inside6:has(.folio28) {
+  padding: 12px;
+  max-height: min(85dvh, 850px);
+}
+.quest .q-modal .inside6:has(.folio28) .main-action {
+  margin-top: 10px;
+}
+
+/* Layered region banner; retain the adjacent boss and atlas shortcuts. */
+.quest.quest-run .q-panel.map .map-bar10.panorama30 {
+  position: relative;
+  isolation: isolate;
+  clip-path: var(--cut30);
+  background: #14223a !important;
+  border: 0 !important;
+  color: #fff8e1 !important;
+  min-height: 74px;
+  padding: 24px 10px 7px;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: end;
+}
+.quest .panorama30::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #101627fa 0%, #071320b5 34%, #09172800 80%),
+    var(--vista30) center 43% / cover;
+  image-rendering: pixelated;
+}
+.quest .q-panel.map .map-bar10.panorama30 > span {
+  color: #fff9d6 !important;
+  text-shadow: 0 1px 2px #130e16 !important;
+  align-self: end;
+  line-height: 1.45;
+  font-size: 0.92rem;
+  padding-bottom: 4px;
+}
+.quest .q-panel.map .map-bar10.panorama30 .map-bar-btns10 button {
+  --fill30: #122535ef;
+  --edge30: #ffdc90;
+  --lip30: #0b151e;
+  --glint30: #48616c;
+  color: #fff1c5 !important;
+  padding: 6px 8px;
+  min-height: 36px;
+}
+.quest .q-panel.map .map-bar10.panorama30 svg {
+  color: #ffda75 !important;
+}
+.quest .q-panel .visit30,
+.quest .q-panel .track30 {
+  min-width: 0;
+  flex: none;
+  clip-path: var(--cut30);
+  background: #ffedcf;
+  color: #47271f;
+  text-shadow: none;
+}
+.quest .q-panel .visit30 .talk30,
+.quest .q-panel .track30 {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  padding: 5px 10px;
+  margin: 0;
+  color: #fff5d7 !important;
+  width: 100%;
+  font: 600 0.96rem/1.4 var(--heading);
+  background: linear-gradient(105deg, #16594e, #103536) !important;
+  box-shadow:
+    inset 0 2px #5c9280,
+    inset 0 -2px #081e2b !important;
+  border: none !important;
+}
+.quest .q-panel .track30 {
+  font-size: 0.9rem;
+  padding: 7px 10px;
+}
+.quest .q-panel .visit30 .talk30 img,
+.quest .q-panel .track30 img {
+  width: 38px;
+  height: 38px;
+  image-rendering: pixelated;
+  flex: none;
+}
+.quest .q-panel .track30 img {
+  width: 24px;
+  height: 24px;
+}
+.quest .q-panel .visit30 .talk30 strong {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.38;
+}
+.quest .q-panel .visit30 .talk30 small {
+  display: block;
+  color: #a6ead2 !important;
+  font-size: 0.83rem;
+  font-weight: 500;
+}
+.quest .q-panel .visit30 .talk30 span {
+  color: #ffdf86 !important;
+  white-space: nowrap;
+  padding: 3px 5px;
+}
+.quest .q-panel .story30 {
+  padding: 0 10px 8px;
+  text-align: left;
+  line-height: 1.5;
+}
+.quest .q-panel .story30 p {
+  margin: 7px 1px;
+  color: #47271f !important;
+}
+.quest .q-panel .story30 button {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 7px 10px;
+  background: #fff9e9;
+  color: #175044;
+  border: 1px solid #c89464;
+  text-align: left;
+  font: 700 1rem/1.4 var(--heading);
+  border-radius: 4px;
+  box-shadow: 0 2px #bd895e;
+}
+.quest .q-panel .story30 button:disabled {
+  opacity: 0.63;
+}
+.quest .q-panel .story30 small {
+  display: block;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #69402e !important;
+  font-weight: 500;
+}
+.quest .q-panel img.scene30 {
+  display: block;
+  align-self: center;
+  flex: none;
+  width: 100%;
+  height: auto;
+  max-width: 580px;
+  aspect-ratio: 3;
+  object-fit: cover;
+  image-rendering: pixelated;
+  clip-path: var(--cut30);
+}
+.quest .q-panel .story30 img.scene30 {
+  width: calc(100% + 20px);
+  margin-inline: -10px;
+  max-width: none;
+}
+.quest .atlas15 {
+  border: 0 !important;
+  clip-path: var(--cut30);
+  border-radius: 0;
+  image-rendering: pixelated;
+  background-size: cover;
+  background-position: center;
+}
+.quest .atlas15 .atlasTitle,
+.quest .atlas15 .atlasNote {
+  background: #111c2dea;
+  color: #ffe4a1;
+  border-color: var(--accent30);
+}
+.quest .atlas15 .atlasTitle {
+  box-shadow: inset 0 2px var(--accent30);
+}
+.quest .atlas15 .atlasTitle small,
+.quest .atlas15 .atlasNote small {
+  color: var(--accent30);
+}
+.quest .atlas15 .atlasRow button .pin30 {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -4px;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  background: #ffebaf;
+  border: 2px solid #462236;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.quest .atlas15 .atlasRow button .pin30 img {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  box-shadow: none;
+  animation: none;
+  background: none;
+  border: none;
+  filter: none;
+  opacity: 1;
+}
+.quest .atlas15 .atlasRow .open > img {
+  border-color: var(--accent30);
+}
+.quest .atlas15 .atlasRow button {
+  max-width: 100%;
+}
+.quest .atlas15 .atlasRow button span {
+  padding: 1px 4px;
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  .quest.quest-home .q-panel.lobby6 {
+    gap: 6px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .quest.quest-home .q-panel.lobby6 .mode-list button {
+    min-height: 41px;
+    padding-inline: 2px;
+    gap: 3px;
+    font-size: 0.88rem;
+  }
+  .quest.quest-home .q-panel.lobby6 .mode-list button img {
+    width: 20px;
+    height: 20px;
+  }
+  .quest .q-panel .q-title {
+    gap: 8px;
+  }
+  .quest .q-modal .inside6:has(.folio28) {
+    padding: 10px;
+  }
+  .quest .q-modal .inside6 .folio28 .focused28 img {
+    width: 48px;
+    height: 48px;
+  }
+  .quest .q-modal .inside6 .folio28 .tiles28 button {
+    font-size: 0.85rem;
+  }
+  .quest .q-panel .map-list .map-card10 {
+    padding: 6px 8px 8px;
+  }
+  .quest .atlas15 .atlasRow button span {
+    font-size: 0.82rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .quest .q-panel.map .map-bar10.panorama30 > span {
+    font-size: 0.86rem;
+  }
+}
+.quest .q-modal .itinerary30 {
+  padding: 12px;
+  background: #fff5dc;
+  color: #432c24;
+  border-left: 3px solid #247063;
+  margin: 12px 0;
+}
+.quest .q-modal .itinerary30 div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid #e3c196;
+  margin-top: 8px;
+  padding-top: 7px;
+}
+.quest .q-modal .itinerary30 img {
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+.quest .q-modal .itinerary30 small {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #663e32 !important;
+}
+.quest .q-modal .itinerary30 > small:last-child {
+  margin-top: 10px;
+}
+.quest .q-modal:has(.folio28) {
+  max-height: 88dvh;
+  overflow: hidden;
+}
+.quest .q-panel .map-list .map-card10[data-recipe] {
+  border-image: none !important;
+  --edge30: #198e88;
+}
+.quest .q-panel.map .panorama30 .map-bar-btns10 {
+  flex-shrink: 0;
+}
+.quest .q-panel.map .panorama30 .map-bar-btns10 button {
+  white-space: nowrap;
+}

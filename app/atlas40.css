@@ -1,0 +1,1120 @@
+/* V40.1 · Forest journal. The 3D viewport and combat budget stay in charge of geometry. */
+.quest.ui38 {
+  --night40: #06282e;
+  --jade40: #13544e;
+  --frost40: #cbede0;
+  --trim40: #8aceaf54;
+  --leaf40: linear-gradient(165deg, #115148, #093839 54%, #06282e);
+  --light40: linear-gradient(#ffedac, #ffd16d);
+  --glow40: inset 0 1px #fff9cf, inset 0 -3px #d88e3a, 0 3px 0 #35201966;
+  --heading: "Kanit", "Chakra Petch", "Noto Sans Thai", sans-serif;
+  --body38: "Noto Sans Thai", "Chakra Petch", sans-serif;
+  --pine38: #104b43;
+  --paper38: #ffefcf;
+  --ink38: #382619;
+  --sun38: #ffcf70;
+  --mint38: #99edc4;
+  --bevel38: inset 0 1px #ffffff26, inset 0 -2px #021a2180;
+  --edge38: inset 0 1px #fffdf0, inset 0 -2px #cda06f;
+}
+.quest.ui38 :is(button, select, input) {
+  font-family: var(--body38);
+}
+.quest.ui38
+  :is(
+    .book40,
+    .brand40,
+    .sections40,
+    .study40,
+    .compare40,
+    .preparation40,
+    .villageTools348,
+    .dock341,
+    .guide-button
+  )
+  img {
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.quest.ui38 :is(.q-title, .inside6 h2, .q-panel .row-label, .townName341) {
+  font-weight: 600;
+}
+.quest.ui38 :is(.q-title, .townName341)::before,
+.quest.ui38 :is(.q-title, .townName341)::after {
+  max-width: 54px;
+  height: 20px;
+}
+.quest.ui38.title34 {
+  --forest: var(--night40);
+  background: var(--forest);
+  padding-inline: 5vw;
+}
+.quest.ui38.title34 .sky-shade {
+  background:
+    linear-gradient(90deg, transparent 32%, #052a2d29 47%, #03252ded 77%, #04232a),
+    linear-gradient(#04222c96, transparent 36%, transparent 63%, #04222bbd);
+}
+.brand40 {
+  width: min(43vw, 560px, 79dvh);
+  position: absolute;
+  left: 29%;
+  top: 9dvh;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.brand40 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px #09242a88);
+}
+.brand40 span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font: 700 clamp(0.93rem, 1.35vw, 1.25rem) / 1.5 var(--px);
+  letter-spacing: 0.18em;
+  color: #ffedac;
+  text-shadow:
+    0 2px #04232a,
+    0 0 8px #04232a;
+  margin-top: 4px;
+}
+.brand40 span::before,
+.brand40 span::after {
+  content: "";
+  width: 22%;
+  height: 6px;
+  background:
+    linear-gradient(#ffdd8c 0 0) right/6px 6px no-repeat,
+    linear-gradient(90deg, transparent, #ffdd8c) center/100% 2px no-repeat;
+}
+.brand40 span::after {
+  transform: scaleX(-1);
+}
+.book40 {
+  --pad40: clamp(16px, 2.2vw, 32px);
+  min-width: 0;
+  flex: none;
+  display: grid;
+  gap: clamp(10px, 1.7dvh, 18px);
+  grid-template-columns: minmax(0, 1fr);
+  width: min(41vw, 500px);
+  padding: var(--pad40) var(--pad40) 12px;
+  background: linear-gradient(165deg, #14564ff5, #093539f7 44%, #072b30 78%);
+  border: 1px solid #ebb763ba;
+  box-shadow:
+    0 18px 50px #001d2677,
+    inset 0 1px #fff3c34a;
+  border-radius: 14px;
+  text-align: center;
+}
+.book40 h1,
+.quest.ui38.title34 button.manage40 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.book40 h1 {
+  font: 600 clamp(1.42rem, 2.25vw, 2rem) / 1.4 var(--heading);
+  color: #ffefcf;
+}
+.book40 h1 img {
+  width: 1.18em;
+}
+.quest.ui38.title34 button.slot40 {
+  display: grid;
+  grid-template-columns: 19% minmax(0, 1fr) 12px;
+  align-items: center;
+  text-align: left;
+  gap: clamp(10px, 1vw, 16px);
+  width: 100%;
+  min-height: 110px;
+  padding: clamp(10px, 1.75dvh, 17px) 18px clamp(11px, 1.8dvh, 18px) 12px;
+  background: linear-gradient(115deg, #ffe4a1, #fff5d9 48%, #ffebbe);
+  color: #382619;
+  border: 1px solid #ffcc67;
+  border-radius: 9px;
+  box-shadow: var(--glow40);
+  line-height: 1.45;
+}
+.quest.ui38.title34 button.slot40[data-file="2"] {
+  background: linear-gradient(115deg, #165451, #0f4040);
+  border-color: #91d3b680;
+  box-shadow: var(--bevel38);
+  color: #ffefcf;
+}
+.portrait40 {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #fff8c998, transparent 70%);
+}
+.slot40 .portrait40 img {
+  width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 3px 0 #08202738);
+}
+.slot40 b {
+  display: block;
+  font: 600 clamp(1.06rem, 1.68vw, 1.44rem) / 1.5 var(--heading);
+  margin: 2px 0;
+  text-wrap: balance;
+}
+.quest.ui38 .slot40 small,
+.counts40 {
+  font: 500 0.9rem/1.52 var(--body38);
+  color: #654326;
+}
+.quest.ui38 .slot40 small:first-child {
+  font-weight: 700;
+  color: #155748;
+}
+.quest.ui38 .slot40[data-file="2"] :is(small, .counts40) {
+  color: #c7e8df;
+}
+.quest.ui38 .slot40[data-file="2"] small:first-child {
+  color: #abf4c5;
+}
+.counts40,
+.counts40 span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.counts40 {
+  gap: 16px;
+  margin-top: 4px;
+}
+.counts40 img {
+  width: 20px;
+  height: 20px;
+}
+.slot40 i {
+  width: 11px;
+  height: 11px;
+  transform: rotate(-45deg);
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+}
+.book40 p {
+  font: 500 0.91rem/1.5 var(--body38);
+  color: var(--frost40);
+  text-wrap: balance;
+}
+.quest.ui38.title34 button.manage40 {
+  background: #06262c99;
+  border: 1px solid var(--trim40);
+  box-shadow: none;
+  color: var(--paper38);
+  min-height: 45px;
+  font-size: 0.94rem;
+  border-radius: 6px;
+}
+.manage40 img {
+  width: 23px;
+}
+.grove40 {
+  display: block;
+  width: calc(100% + var(--pad40) * 2);
+  margin-inline: calc(-1 * var(--pad40));
+  height: auto;
+}
+.book40 footer {
+  color: #aad2c8;
+  font:
+    600 0.82rem/1.45 "Chakra Petch",
+    sans-serif;
+  letter-spacing: 0.09em;
+}
+@media (hover: hover) {
+  .quest.ui38.title34 button.slot40:enabled:hover,
+  .quest.ui38.title34 button.manage40:hover {
+    border-color: #ffed97;
+    filter: brightness(1.09);
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.ui38.title34 {
+    --scene: clamp(184px, calc(100dvh - 490px), 49dvh);
+    padding: var(--scene) 12px max(10px, env(safe-area-inset-bottom));
+    justify-content: flex-start;
+  }
+  .quest.ui38.title34 .sky-shade {
+    background: linear-gradient(#04232b87, transparent 45%, transparent 60%, var(--forest));
+  }
+  .brand40 {
+    left: 50%;
+    width: min(77vw, calc(var(--scene) * 1.02), 440px);
+    top: max(3.2dvh, env(safe-area-inset-top));
+  }
+  .book40 {
+    width: min(100%, 462px);
+    --pad40: 14px;
+    gap: 9px;
+    padding-bottom: 8px;
+  }
+  .book40 h1 {
+    font-size: 1.34rem;
+  }
+  .quest.ui38.title34 button.slot40 {
+    padding: 9px 14px 10px 8px;
+    min-height: 94px;
+    gap: 8px;
+  }
+  .quest.ui38 .slot40 small,
+  .counts40,
+  .book40 p {
+    font-size: 0.85rem;
+  }
+  .counts40 {
+    margin-top: 1px;
+  }
+  .counts40 img {
+    width: 17px;
+    height: 17px;
+  }
+  .book40 footer {
+    letter-spacing: 0.05em;
+  }
+}
+@media (max-height: 755px), (max-width: 359px) {
+  .book40 {
+    gap: 9px;
+    --pad40: 14px;
+  }
+  .quest.ui38.title34 {
+    --scene: clamp(170px, calc(100dvh - 445px), 49dvh);
+  }
+  .book40 .counts40 {
+    display: none;
+  }
+  .quest.ui38.title34 button.slot40 {
+    min-height: 84px;
+    padding-block: 9px;
+  }
+}
+@media (max-height: 680px) {
+  .book40 .grove40,
+  .brand40 span {
+    display: none;
+  }
+  .quest.ui38.title34 {
+    --scene: clamp(158px, calc(100dvh - 358px), 46dvh);
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 3/2) {
+  .quest.ui38.title34 {
+    padding: 8px 3vw;
+    justify-content: flex-end;
+  }
+  .quest.ui38.title34 .sky-shade {
+    background: linear-gradient(90deg, transparent 58%, var(--forest));
+  }
+  .brand40 {
+    left: 25%;
+    width: min(35vw, 62dvh);
+    top: 6dvh;
+  }
+  .book40 {
+    width: min(48vw, 440px);
+    --pad40: 10px;
+    gap: 6px;
+  }
+  .book40 h1 {
+    font-size: 1.1rem;
+  }
+  .book40 footer {
+    display: none;
+  }
+  .quest.ui38.title34 button.slot40 {
+    min-height: 72px;
+    grid-template-columns: 16% 1fr 9px;
+    padding: 5px 13px 6px 6px;
+  }
+  .slot40 b {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .book40 p,
+  .quest.ui38 .slot40 small {
+    font-size: 0.82rem;
+  }
+}
+
+/* Village signs and the expedition gate */
+.quest.ui38.town341 .island341 button.site341:not([data-index="6"]) span,
+.quest.ui38.town341 :is(.hud341, .dock341, .villageTitle345) button:not(.quick341) {
+  background: linear-gradient(#104944, #082e31) !important;
+  color: #fff5d5 !important;
+  border: 1px solid #accfb58c !important;
+  box-shadow:
+    var(--bevel38),
+    0 2px 4px #06212540 !important;
+  border-radius: 7px !important;
+  text-shadow: none;
+}
+.quest.ui38.town341 .island341 button.site341:not([data-index="6"])[data-new="true"] span {
+  color: #ffda79 !important;
+  border-color: #ffda79 !important;
+}
+.quest.ui38.town341 .island341 button.site341:is(:hover, :focus-visible, [data-pad38]) span {
+  outline: 2px solid #ffe491;
+  outline-offset: 1px;
+}
+.quest.ui38.town341 .dock341 .quick341,
+.quest.ui38 .q-panel .main-action:not(:disabled),
+.quest.ui38 .q-modal .inside6 > button.main-action:not(:disabled) {
+  background: var(--light40) !important;
+  color: var(--ink38) !important;
+  border: 1px solid #f2be5e !important;
+  border-radius: 7px !important;
+  box-shadow: var(--glow40) !important;
+  text-shadow: none !important;
+  font-family: var(--heading);
+  font-weight: 600;
+}
+.quest.ui38.town341 .dock341 .quick341 :is(b, small) {
+  color: var(--ink38) !important;
+  text-shadow: none;
+}
+.quest.ui38.town341 .dock341 .gate40,
+.quest.ui38 .villageTools348 .intro40 img {
+  width: 24px;
+  height: 24px;
+}
+.quest.ui38 .villageTools348 .intro40 {
+  gap: 5px;
+}
+.quest.ui38.town341 .villageTitle345 h1 {
+  color: #fff1c8;
+  text-shadow:
+    0 2px #032d2a,
+    0 1px 10px #042e2d;
+}
+.quest.ui38 :is(.q-panel, .q-modal, .inside6, .setupScroll40, .modeDetails40) {
+  scrollbar-width: thin;
+  scrollbar-color: #68a68e transparent;
+}
+.quest.ui38 .q-logo {
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px #00232688);
+}
+.quest.ui38 .q-panel.lobby6,
+.quest.ui38 .q-panel.map,
+.quest.ui38 .q-panel.reward {
+  background: linear-gradient(158deg, #0d3e3df5, #072830f5 66%, #05252bfa);
+  color: #fff1d1;
+  box-shadow:
+    0 10px 40px #04182040,
+    inset 0 1px #a1e5ca3d;
+  border-radius: 12px;
+  text-shadow: none;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid {
+  gap: 6px;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid button {
+  background: radial-gradient(
+    ellipse at 50% 18%,
+    color-mix(in srgb, var(--path) 17%, #174746),
+    #103838 92%
+  ) !important;
+  color: #f3ffeb !important;
+  border: 1px solid var(--trim40) !important;
+  border-radius: 7px !important;
+  box-shadow: var(--bevel38) !important;
+  padding-block: 4px 6px;
+  gap: 1px;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid button b {
+  color: #f1ffe8 !important;
+  text-shadow: none;
+  font: 600 1rem/1.42 var(--heading);
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid button[aria-pressed="true"] {
+  background: linear-gradient(#fff7d5, #ffdb88) !important;
+  border-color: var(--sun38) !important;
+  box-shadow: var(--glow40) !important;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid button[aria-pressed="true"] b {
+  color: var(--ink38) !important;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid button img {
+  object-fit: contain;
+  filter: drop-shadow(0 2px 1px #04182250);
+}
+.quest.ui38.quest-home .q-panel.lobby6 .path-grid button svg {
+  color: #fff5b4 !important;
+  border-radius: 4px !important;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .lobby-preview12 {
+  background: linear-gradient(100deg, #f9e8c0, #fff7da) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .trait-line span {
+  color: var(--ink38) !important;
+  text-shadow: none;
+}
+.quest.ui38.quest-home :is(.q-panel .mode-list, .q-panel .pick32, .q-start .preview9) button,
+.quest.ui38 .q-panel.lobby6 :is(.switch34 button, .rank343),
+.quest.ui38.quest-run .q-panel.map .hub27 button {
+  background: #0c3739 !important;
+  color: #e5f6e8 !important;
+  border: 1px solid var(--trim40) !important;
+  border-radius: 6px !important;
+  text-shadow: none !important;
+  box-shadow: var(--bevel38) !important;
+  clip-path: none;
+}
+.quest.ui38.quest-home
+  :is(.q-panel .mode-list, .q-panel .pick32, .q-start .preview9)
+  button[aria-pressed="true"] {
+  background: var(--jade40) !important;
+  color: #ffe69e !important;
+  border-color: #edc467 !important;
+  box-shadow: inset 0 -3px var(--sun38) !important;
+}
+.quest.ui38.quest-home .q-stage .q-start .preview9 {
+  background: #07292eeb !important;
+  border: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  box-shadow: none !important;
+}
+.quest.ui38.quest-home .q-stage .q-start .preview9 button span,
+.quest.ui38 .lobby6 .rank343 span,
+.quest.ui38.quest-run .q-panel.map .hub27 button span {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+.quest.ui38.quest-home .q-stage .q-start .q-start-power {
+  border: 0 !important;
+  background: linear-gradient(100deg, #ffedc6, #fff6db) !important;
+  border-radius: 0 0 8px 8px !important;
+  box-shadow: var(--edge38) !important;
+}
+.quest.ui38.quest-home .q-stage .q-start .q-start-power div :is(small, b) {
+  color: var(--ink38) !important;
+  text-shadow: none;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .startDock40 {
+  background: #072a2dfc;
+  border-color: #a4d1b450;
+}
+.quest.ui38.quest-home .q-panel.lobby6 .mode-copy {
+  color: #daeee4 !important;
+  font: 500 0.92rem/1.55 var(--body38);
+}
+.quest.ui38 .q-panel.lobby6 .setupScroll40 .pickPane32 > * {
+  flex-shrink: 0;
+}
+.quest.ui38 .q-panel :is(.compare40, .preparation40) {
+  width: 100%;
+  flex: none;
+  background: #062329aa;
+  color: #deefe4;
+  border-block: 1px solid var(--trim40);
+  text-shadow: none;
+}
+.quest.ui38 .q-panel :is(.compare40, .preparation40) summary {
+  color: #b4ebce;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  min-height: 46px;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.quest.ui38 .q-panel :is(.compare40, .preparation40) summary::-webkit-details-marker {
+  display: none;
+}
+.quest.ui38 .q-panel :is(.compare40, .preparation40) summary::after,
+.quest.ui38 .inside6 .study40 button::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: -4px 6px 0 auto;
+}
+.quest.ui38 .q-panel :is(.compare40, .preparation40)[open] summary::after {
+  transform: rotate(-135deg);
+  margin-top: 5px;
+}
+.quest.ui38 .q-panel :is(.compare40, .preparation40) summary img {
+  width: 24px;
+  height: 24px;
+}
+.preparation40 summary span {
+  color: var(--frost40);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.preparation40 > div {
+  display: grid;
+  gap: 7px;
+  padding: 0 6px 8px;
+}
+@media (min-width: 901px) and (aspect-ratio>101/100) {
+  .quest.ui38 .q-panel:is(.lobby6, .map, .reward) {
+    padding: clamp(8px, 1.1vw, 18px);
+  }
+  .quest.ui38.quest-home .q-panel.lobby6 {
+    padding: 7px;
+  }
+  .quest.ui38.quest-home .q-panel.lobby6 .setupScroll40 .q-title {
+    font-size: 1.55rem;
+  }
+  .quest.ui38.quest-home .q-panel.lobby6 .path-grid button img {
+    height: clamp(32px, 4.8dvh, 52px);
+  }
+  .quest.ui38.quest-home .q-panel.lobby6 .mode-list button {
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
+  .quest.ui38 .setupScroll40,
+  .quest.ui38 .modeDetails40 {
+    scroll-padding: 8px;
+  }
+  .quest.ui38 .modeDetails40:has(.seed-box13, .challenges31, .bases27) {
+    max-height: 23dvh;
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.ui38 .q-panel:is(.lobby6, .map, .reward) {
+    padding: 8px;
+    width: min(97%, 580px);
+  }
+  .quest.ui38.quest-home .q-panel.lobby6 .path-grid button b {
+    font-size: clamp(0.875rem, 3.8vw, 1rem);
+  }
+}
+@media (max-width: 370px) {
+  .quest.ui38.town341 .dock341 .gate40,
+  .quest.ui38 .villageTools348 .intro40 img {
+    display: none;
+  }
+  .preparation40 summary span {
+    font-size: 0.82rem;
+  }
+}
+
+/* Read the route from top to bottom. The scene and the reward are always visible first. */
+.quest.ui38.quest-run .q-panel:is(.map, .reward) > * {
+  flex-shrink: 0;
+}
+.quest.ui38.quest-run .q-panel.map .map-list {
+  gap: 8px;
+}
+.quest.ui38.quest-run .q-panel.map .panorama30 {
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--trim40);
+  border-radius: 7px !important;
+}
+.quest.ui38.quest-run .q-panel.map .map-bar10.panorama30 .map-bar-btns10 button {
+  background: #0b3535 !important;
+  color: #fff1ce !important;
+  border: 1px solid #faf2c28a;
+  border-radius: 6px !important;
+  box-shadow: var(--bevel38) !important;
+}
+.quest.ui38.quest-run .q-panel:is(.map, .reward) :is(button.map-card10, button.card9) {
+  --tint40: color-mix(in srgb, var(--stripe) 12%, #fff4d7);
+  background: linear-gradient(96deg, var(--tint40), #fff6de 48%, #ffefd1) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 4px 0 var(--stripe),
+    var(--edge38) !important;
+  padding: 11px 12px 12px 14px !important;
+  gap: 10px;
+}
+.quest.ui38.quest-run .q-panel.map button.map-card10 .lane-pill10 {
+  background: transparent !important;
+  color: #69462a !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 1px;
+}
+.quest.ui38.quest-run .q-panel.map button.map-card10 .map-head10 {
+  gap: 4px 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.quest.ui38.quest-run .q-panel.map .map-card10 .map-head10 b {
+  min-width: 0;
+  flex: 1 1 65%;
+  font-family: var(--heading);
+  font-size: 1.08rem;
+}
+.quest.ui38.quest-run .q-panel.map .map-card10:is(.elite, .boss, .trial) .map-head10 b {
+  color: #822f1e !important;
+}
+.quest.ui38.quest-run .q-panel.map .map-card10 > div {
+  min-width: 0;
+}
+.quest.ui38.quest-run .q-panel.map .map-card10 > img:first-child {
+  filter: drop-shadow(0 3px #44271922);
+  image-rendering: pixelated;
+}
+.quest.ui38.quest-run .q-panel.map .hub27 {
+  gap: 6px;
+}
+.quest.ui38.quest-run .q-panel.map .hub27 button {
+  font-size: 0.9rem;
+  line-height: 1.42;
+  min-width: 0;
+  padding-inline: 4px;
+}
+.quest.ui38.quest-run .q-panel.reward .card9-0 {
+  --stripe: #187046;
+}
+.quest.ui38.quest-run .q-panel.reward .card9-1 {
+  --stripe: #6f399d;
+}
+.quest.ui38.quest-run .q-panel.reward .card9-2 {
+  --stripe: #a76415;
+}
+.quest.ui38.quest-run .q-panel.reward .card9:enabled::after {
+  content: "";
+  display: block;
+  position: static;
+  flex: none;
+  rotate: 0deg;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 0 auto;
+  border: solid var(--stripe);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  background: none;
+  box-shadow: none;
+}
+.quest.ui38.quest-run .q-panel.reward .card9 > div {
+  min-width: 0;
+  flex: 1;
+}
+.quest.ui38.quest-run .q-panel.reward .card9 > img.reward-art10 {
+  flex: none;
+  width: clamp(48px, 6vw, 72px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: none;
+  filter: drop-shadow(0 3px #44271920);
+  border: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+.quest.ui38.quest-run .q-panel.reward .card9 b {
+  font: 600 1.18rem/1.44 var(--heading);
+}
+.quest.ui38.quest-run .q-panel.reward .card9 small {
+  font: 600 1rem/1.55 var(--body38);
+  overflow-wrap: break-word;
+}
+.quest.ui38.quest-run .q-panel.reward .card9 small + small {
+  font-size: 0.91rem;
+  color: #694226 !important;
+  font-weight: 500;
+}
+.quest.ui38.quest-run .q-panel.reward .card9:disabled {
+  filter: saturate(0.28);
+  background: #e4ddcb !important;
+}
+.quest.ui38 :is(.compare40, .study40) > :is(div, button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  min-width: 0;
+}
+.quest.ui38 .compare40 > div {
+  border-top: 1px solid var(--trim40);
+}
+.quest.ui38 :is(.compare40, .study40) > :is(div, button) img {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.quest.ui38 .q-panel .compare40 > div b {
+  color: #ffe598;
+}
+.quest.ui38 .q-panel .compare40 > div p {
+  color: #e6f9ee;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+  margin: 2px 0 0;
+}
+@media (hover: hover) {
+  .quest.ui38.quest-run .q-panel :is(.map-list button.map-card10, button.card9):enabled:hover,
+  .quest.ui38.quest-home .q-panel .path-grid button:enabled:hover {
+    outline: 2px solid #ffdc77;
+    outline-offset: -2px;
+    filter: brightness(1.05);
+  }
+}
+@media (max-width: 410px) {
+  .quest.ui38.quest-run .q-panel.map .hub27 button {
+    flex-direction: column;
+    font-size: 0.875rem;
+    gap: 3px;
+    padding: 5px 2px;
+  }
+  .quest.ui38.quest-run .q-panel.map .hub27 button img {
+    width: 22px;
+    height: 22px;
+  }
+  .quest.ui38.quest-run .q-panel:is(.map, .reward) :is(button.map-card10, button.card9) {
+    padding: 10px 9px 10px 12px !important;
+    gap: 8px;
+  }
+  .quest.ui38.quest-run .q-panel.reward .card9:enabled::after {
+    display: none;
+  }
+}
+
+/* Keep critical states in the existing controls. Don't change the measured row heights. */
+.quest.ui38.quest-run .q-nav .q-tools > span:is(.gold6, .points) {
+  background: #082e31f5 !important;
+  color: #ffedb3 !important;
+  border: 1px solid #ffe5a05c !important;
+  border-radius: 6px !important;
+  box-shadow: var(--bevel38) !important;
+  font:
+    700 1rem/1.4 "Chakra Petch",
+    sans-serif;
+}
+.quest.ui38.quest-run .q-stage :is(.opponents button, .q-hero) {
+  background: linear-gradient(100deg, #ffefc8, #fff5dd) !important;
+  border: 1px solid #b4884e !important;
+  border-radius: 8px !important;
+  box-shadow:
+    0 2px 7px #001b2055,
+    var(--edge38) !important;
+}
+.quest.ui38.quest-run .q-stage .q-hero .player-row .px-num17 {
+  font-family: "Chakra Petch", sans-serif;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+.quest.ui38.quest-run .q-stage .q-hero[data-hurt="true"] {
+  box-shadow:
+    inset 0 0 0 2px #be3429,
+    0 2px 8px #470c0b6e !important;
+}
+.quest.ui38.quest-run .q-stage .q-hero[data-hurt="true"] .player-row:nth-child(2) .px-num17 {
+  color: #981d22 !important;
+}
+.quest.ui38.quest-run .q-stage .q-hero[data-hurt="true"] .q-bar.life > i {
+  background: linear-gradient(#ff9271, #ea3743) !important;
+}
+.quest.ui38.quest-run .q-stage .opponents button[data-edible="true"] {
+  outline: 2px solid #cf79ff;
+  box-shadow:
+    0 0 12px #6b1abc99,
+    var(--edge38) !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .q-turn button:not([data-ready="true"]) {
+  background: #123e3e !important;
+  box-shadow: inset 0 0 0 1px var(--trim40) !important;
+  color: #e4f6e6 !important;
+  border-radius: 6px !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills button.card12:not([data-locked]) {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--skill) 14%, #fff1cf), #fff6de 68%) !important;
+  box-shadow:
+    inset 3px 0 var(--skill),
+    var(--edge38) !important;
+  border-radius: 6px !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills button.card12[data-cooling="true"] {
+  background: #dedacb !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .empty9 {
+  border: 0 !important;
+  border-radius: 6px !important;
+  color: #b6d6c7 !important;
+  background: #062b30 !important;
+  box-shadow: inset 0 0 0 1px #a1d4c124 !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basics9, .q-specials) button {
+  background: linear-gradient(115deg, #ebf0da, #f7f4dc) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--edge38) !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-specials button:first-child {
+  background: linear-gradient(110deg, #ebcaff, #fff2fa) !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-specials button:last-child {
+  background: linear-gradient(110deg, #ffd594, #fff1cc) !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-specials button:disabled {
+  background: #d1d6c8 !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button:is(.hot, .combo-hot10):enabled {
+  outline: 2px solid #e58b18 !important;
+  outline-offset: -2px;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button[data-counter35]:enabled {
+  outline: 3px solid #13815d !important;
+  outline-offset: -3px;
+}
+.quest.ui38.quest-run.fighting
+  .q-panel.battle
+  .deck12
+  .q-skills
+  button.card12:is(:focus-visible, [data-pad38]) {
+  outline: 3px solid #07705d !important;
+  outline-offset: -3px;
+}
+
+/* Consistent paper and jade controls inside the journal. */
+.quest.ui38 dialog.q-modal {
+  border: 2px solid #a37344 !important;
+  border-radius: 12px !important;
+  background: #fff1d4 !important;
+  box-shadow:
+    0 16px 65px #00171e9e,
+    inset 0 1px #fffbe8 !important;
+  color: var(--ink38);
+  scroll-padding: 10px;
+}
+.quest.ui38 dialog.q-modal::backdrop {
+  background: #021923bd;
+  backdrop-filter: blur(4px);
+}
+.quest.ui38 dialog.q-modal .inside6 > h2:first-of-type {
+  color: var(--ink38) !important;
+  line-height: 1.42;
+  text-shadow: none;
+  padding-right: 52px;
+  font-size: clamp(1.3rem, 4.5vw, 1.65rem);
+  text-wrap: balance;
+}
+.quest.ui38 .q-modal .inside6 button.x6 {
+  background: var(--leaf40) !important;
+  border: 1px solid #0a3936 !important;
+  border-radius: 7px !important;
+  color: #fff3d0 !important;
+  box-shadow: var(--bevel38) !important;
+}
+.quest.ui38 .q-modal .inside6 .x6 svg {
+  color: inherit !important;
+}
+.quest.ui38 .q-modal .inside6 .settings40 [hidden] {
+  display: none !important;
+}
+.quest.ui38 .q-modal .inside6 .settings40 section {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.quest.ui38 .q-modal .inside6 .sections40 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 0 14px;
+  padding: 4px;
+  background: #e7d5b3;
+  border-radius: 8px;
+}
+.quest.ui38 .q-modal .inside6 .sections40 button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 600 1rem/1.45 var(--heading);
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ink38) !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  text-shadow: none !important;
+  min-height: 48px;
+  min-width: 0;
+  padding: 3px 1px;
+}
+.quest.ui38 .q-modal .inside6 .sections40 button[aria-pressed="true"] {
+  background: var(--leaf40) !important;
+  color: #fff3d5 !important;
+  box-shadow: var(--bevel38) !important;
+}
+.sections40 img {
+  width: 26px;
+  height: 26px;
+}
+.quest.ui38 .q-modal .inside6 .settings40 section > h3,
+.quest.ui38 .inside6 .study40 h3 {
+  font: 600 1.05rem/1.48 var(--heading);
+  color: #19493f !important;
+  margin: 6px 0 0;
+}
+.quest.ui38 .q-modal .inside6 .settings40 section > p,
+.quest.ui38 .q-modal .inside6 .settings40 section > small {
+  font: 500 0.94rem/1.6 var(--body38);
+  color: #60452c !important;
+  margin: 0;
+}
+.quest.ui38 .q-modal .inside6 .settings40 section > .switcher {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.quest.ui38 .q-modal .inside6 .settings40 .switcher button,
+.quest.ui38 .q-modal .inside6 .settings40 button.option6 {
+  border: 1px solid #c69c68 !important;
+  background: #fff8e6 !important;
+  color: var(--ink38) !important;
+  box-shadow: none !important;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 0;
+}
+.quest.ui38 .q-modal .inside6 .settings40 .switcher button {
+  flex: 1 1 0;
+  padding: 6px 4px;
+  white-space: normal;
+  font-size: 0.94rem;
+  overflow-wrap: break-word;
+}
+.quest.ui38 .q-modal .inside6 .settings40 .switcher button[aria-pressed="true"] {
+  background: var(--pine38) !important;
+  color: #fff3d9 !important;
+  border-color: #053f39 !important;
+}
+.quest.ui38 .q-modal .inside6 .settings40 button.option6[aria-pressed] {
+  padding: 7px 10px;
+  font-weight: 500;
+  text-align: left;
+}
+.quest.ui38 .q-modal .inside6 .settings40 button.option6[aria-pressed="true"] {
+  background: #e5f2d7 !important;
+  border-color: #76a486 !important;
+}
+.quest.ui38 .q-modal .inside6 .settings40 button.option6[aria-pressed="true"] > span {
+  background: #104a40 !important;
+  color: #fffae7 !important;
+}
+.quest.ui38 .q-modal .inside6 .settings40 button.option6[aria-pressed="false"] > span {
+  background: #eedec1 !important;
+  color: #543b24 !important;
+}
+.quest.ui38 .inside6 .study40 {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.quest.ui38 .inside6 .study40 button {
+  text-align: left;
+  background: #fff8e4 !important;
+  color: #322314 !important;
+  border: 1px solid #ccaf7c !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px #c19c6566 !important;
+}
+.quest.ui38 .inside6 .study40 button b {
+  color: #15483d !important;
+  display: block;
+}
+.quest.ui38 .inside6 .study40 button small {
+  color: #674329 !important;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.quest.ui38 .inside6 .study40 button::after {
+  transform: rotate(-45deg);
+}
+@media (max-width: 520px) {
+  .quest.ui38 .q-modal .inside6 .sections40 button {
+    gap: 3px;
+    flex-direction: column;
+    font-size: 0.92rem;
+  }
+  .sections40 img {
+    height: 23px;
+    width: 23px;
+  }
+  .quest.ui38 .q-modal .inside6 .settings40 .switcher button {
+    font-size: 0.9rem;
+    flex-basis: 29%;
+    padding: 5px;
+  }
+  .quest.ui38 .q-modal .inside6 .settings40 .switcher:has(button:nth-child(4)) button {
+    flex-basis: 40%;
+  }
+  .quest.ui38 .q-modal .inside6 .settings40 button.option6[aria-pressed] {
+    font-size: 0.95rem;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest.ui38 button,
+  .quest.ui38 button img {
+    transition: none !important;
+  }
+}
+
+/* Older controls with nine-slice skins need to release the image as well as the border. */
+.quest.ui38 .q-modal .inside6 :is(.study40, .settings40) button:not(.transfer348),
+.quest.ui38 .q-panel.lobby6 :is(.rank343, .switch34 button, .lobby-preview12),
+.quest.ui38 .q-panel :is(.main-action, .map-list button.map-card10, .card9, .hub27 button),
+.quest.ui38 .q-stage .q-start :is(.q-start-power, .preview9, .preview9 button),
+.quest.ui38 .q-stage :is(.q-hero, .opponents button),
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button,
+.quest.ui38 .q-nav button:not(.codex-nav12, .mobile-floor) {
+  border-image: none !important;
+}
+.quest.ui38 .q-nav button:not(.codex-nav12, .mobile-floor) {
+  border: 1px solid #bcefc16b !important;
+  background: var(--leaf40) !important;
+  box-shadow: var(--bevel38) !important;
+  border-radius: 7px !important;
+}
+.quest.ui38 .q-panel.lobby6 .actions345 button.rank343 {
+  gap: 5px;
+}
+.quest.ui38 .q-panel.lobby6 .actions345 button.rank343 img {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.quest.ui38 .q-panel.lobby6 .pick32 button img {
+  flex: none;
+}
+.quest.ui38 .q-panel.lobby6 .lobby-skills12 button {
+  min-height: 44px;
+}
+.quest.ui38.quest-home .q-panel .lobby-preview12 .lobby-skills12 button {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #135149 !important;
+  padding-inline: 4px;
+}
+.quest.ui38 .q-panel .main-action:enabled:active,
+.quest.ui38.town341 .dock341 .quick341:active {
+  filter: brightness(0.95);
+}
+.quest.ui38 .q-panel .main-action:is(:focus-visible, [data-pad38]),
+.quest.ui38 .q-modal .inside6 button:is(:focus-visible, [data-pad38]),
+.quest.ui38 .book40 button:is(:focus-visible, [data-pad38]) {
+  outline: 3px solid #ffd771 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #083c36 !important;
+}

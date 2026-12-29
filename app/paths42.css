@@ -1,0 +1,289 @@
+/* The V42 field journal uses one accent for the crest, active branch and live instrument. */
+.quest.ui38 .folio42,
+.quest.ui38 .prepare42 {
+  --wash42: color-mix(in srgb, var(--light42) 16%, #09262b);
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: left;
+  flex: none;
+  gap: 7px;
+  line-height: 1.46;
+  color: #fff6d6;
+  border-radius: 8px;
+  box-shadow: inset 0 1px #e8ffff1a;
+  background: radial-gradient(ellipse 220px 124px at 6% 0%, var(--wash42), transparent), #08262b;
+  padding: 10px;
+  font-size: clamp(0.875rem, 1.1vw, 0.98rem);
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.quest.ui38 .prepare42 {
+  display: block;
+  margin: 6px 0;
+  padding: 0;
+}
+.quest.ui38 .prepare42 summary,
+.quest.ui38 .folio42 :is(.head42, .row42, .trail42) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+.quest.ui38 .prepare42 summary {
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  padding: 3px 12px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--light42) 40%, #193238);
+}
+.quest.ui38 .prepare42 summary::-webkit-details-marker {
+  display: none;
+}
+.quest.ui38 .prepare42 summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg) translateY(-2px);
+  border: solid var(--light42);
+  border-width: 0 2px 2px 0;
+  margin: 0 4px;
+  flex: none;
+}
+.quest.ui38 .prepare42[open] summary::after {
+  transform: rotate(225deg);
+}
+.quest.ui38 .prepare42 summary b,
+.quest.ui38 .folio42 strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  color: var(--light42) !important;
+  font-size: 1em;
+  line-height: 1.4;
+}
+.quest.ui38 .prepare42 summary span {
+  margin-left: auto;
+  font-size: 0.9em;
+  color: #f4e6b7 !important;
+}
+.quest.ui38 .folio42 :is(.row42, .trail42) {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  justify-content: space-between;
+}
+.quest.ui38 .folio42 :is(.spells42, .row42) {
+  margin-top: 4px;
+}
+.quest.ui38 .folio42 small {
+  display: block;
+  color: #d4eae2 !important;
+  font: inherit;
+  line-height: 1.5;
+  font-size: max(0.84rem, 0.94em);
+}
+.quest.ui38 .folio42 .head42 > img {
+  flex: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 #00141988)
+    drop-shadow(0 0 9px color-mix(in srgb, var(--light42) 32%, transparent));
+}
+.quest.ui38 :is(.folio42, .prepare42) img,
+.quest.ui38 .mark42 {
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.quest.ui38 .folio42 :is(.trio42, .orders42) {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.quest.ui38 .folio42 .orders42 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  min-width: 0;
+  height: auto;
+  max-width: 100%;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  margin: 0;
+  line-height: 1.42;
+  border-radius: 6px !important;
+  color: #fff6d6 !important;
+  text-shadow: none !important;
+  background: linear-gradient(#184346, #103336) !important;
+  border: 1px solid #47706e !important;
+  box-shadow: inset 0 -2px #061f26 !important;
+  font-weight: 500;
+  font-size: inherit;
+  white-space: normal;
+  clip-path: none;
+  cursor: pointer;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button::before,
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button::after {
+  content: none !important;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 .orders42 button {
+  flex-direction: column;
+  gap: 2px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  padding: 9px 10px;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button b {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button:disabled {
+  color: #c4d5d2 !important;
+  background: #112d32 !important;
+  border-color: #305054 !important;
+  box-shadow: none !important;
+  filter: none;
+  opacity: 1;
+  cursor: default;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button:disabled small {
+  color: #a7bfbb !important;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button[aria-pressed="true"] {
+  background: linear-gradient(160deg, #ffedaa, #f6c971) !important;
+  border-color: #ffe8aa !important;
+  color: #41250f !important;
+  box-shadow: inset 0 -3px #ac672c !important;
+}
+.quest.ui38 :is(.q-panel, .q-modal) .folio42 button[aria-pressed="true"] small {
+  color: #4e321a !important;
+}
+.quest.ui38 .folio42 button:enabled:hover,
+.quest.ui38 .prepare42 summary:hover {
+  border-color: var(--light42) !important;
+  filter: brightness(1.09);
+}
+.quest.ui38 .folio42 button:focus-visible,
+.quest.ui38 .prepare42 summary:focus-visible {
+  outline: 2px solid #fff9c7 !important;
+  outline-offset: 2px;
+}
+.quest.ui38 .passive42,
+.quest.ui38 .hybrid42 {
+  display: block;
+  font-size: max(0.85rem, 0.94em);
+  line-height: 1.5;
+  color: #fff3d0 !important;
+  padding: 4px 8px;
+  text-align: left;
+  border-inline-start: 3px solid var(--light42);
+  background: linear-gradient(90deg, var(--wash42), transparent);
+}
+.quest.ui38 .hybrid42 {
+  color: #ffdd8a !important;
+  border-color: #feb653;
+  margin: 3px 0;
+}
+.quest.ui38 .advanced42 {
+  gap: 6px;
+  margin-top: 8px;
+  padding: 12px;
+}
+.quest.ui38 .advanced42 .meter42 {
+  margin-top: 3px;
+  padding-block: 6px 0;
+  border-top: 1px solid #d0f3ec30;
+  font-variant-numeric: tabular-nums;
+  color: #fff1b6 !important;
+}
+.quest.ui38 .advanced42 .trail42 {
+  justify-content: flex-start;
+}
+.quest.ui38 .advanced42 .trail42 span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #e8dafc;
+}
+.quest.ui38 .advanced42 .spells42 {
+  display: grid;
+  gap: 6px;
+}
+.quest.ui38 .path29 .rail29 .expand29 .mark42 {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 2px #051622);
+}
+.quest.ui38 .path29 .rail29 .expand29 b {
+  min-width: 0;
+  text-wrap: balance;
+}
+.quest.ui38 .path29 .rail29 .expand29 {
+  background: linear-gradient(105deg, color-mix(in srgb, var(--lit) 17%, #071c21), #09222a) !important;
+  box-shadow: inset 0 -2px color-mix(in srgb, var(--lit) 68%, #11262c) !important;
+}
+.quest.ui38 .folio42.choice42 {
+  container-type: inline-size;
+  container-name: chooser42;
+}
+@container chooser42 (max-width:465px) {
+  .quest.ui38 .q-panel .folio42.choice42 .trio42 button {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 2px 6px;
+    font-size: max(0.84rem, 0.94em);
+  }
+}
+@container pathPanel (width < 450px) {
+  .quest.ui38 .path29 .rail29 .expand29 .mark42 {
+    width: 22px;
+    height: 22px;
+  }
+  .quest.ui38 .path29 .rail29 .expand29 span {
+    display: none;
+  }
+}
+@container pathPanel (width < 365px) {
+  .quest.ui38 .path29 .rail29:has(.duo29):has(.field29) .expand29 .mark42 {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .quest.ui38 .q-modal .detail29 .advanced42 {
+    padding: 9px;
+    gap: 6px;
+  }
+  .quest.ui38 .folio42 .orders42 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quest.ui38 .prepare42 summary {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .quest.ui38 .advanced42 .orders42 button:only-child {
+    grid-column: 1/-1;
+  }
+}
+
+.quest.ui38 .altar9 button .hybridAltar42 {
+  display: block;
+  line-height: 1.5;
+  margin-top: 4px;
+  font-size: max(0.84rem, 0.9em);
+  color: inherit !important;
+  opacity: 1;
+}

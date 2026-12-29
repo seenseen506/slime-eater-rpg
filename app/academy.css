@@ -1,0 +1,551 @@
+/* The path of lanterns is both the opening screen and the profile switcher. */
+.quest.ui38.title34:has(.start421) {
+  --lantern: #ffd274;
+  --paper421: #fff0cf;
+  --river: #89dbc3;
+  --night421: #06252c;
+  --lake: #104548;
+  --nut: #38220f;
+  padding-inline: clamp(16px, 4vw, 76px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.quest.ui38 .start421 {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 1.6dvh, 18px);
+  width: clamp(425px, 43vw, 544px);
+  max-width: 100%;
+  padding: clamp(13px, 1.65vw, 23px);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #13534bf5, #0a363afc 48%, #06272ffc);
+  box-shadow:
+    0 18px 54px #03152277,
+    inset 0 2px #fff6c229,
+    inset 0 0 0 1px #eaca7991;
+  color: var(--paper421);
+  text-align: left;
+  font-family: var(--body38);
+  text-shadow: none;
+  line-height: 1.47;
+}
+.quest.ui38 .start421 img,
+.quest.ui38 .course421 img,
+.quest.ui38 .mapLesson421 img {
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.quest.ui38 .start421 button {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  gap: 7px;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.42;
+  border: none;
+  padding: 5px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  color: var(--paper421);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+  border-radius: 7px;
+  clip-path: none;
+}
+.quest.ui38 .start421 button:focus-visible,
+.quest.ui38 .start421 button[data-pad38] {
+  outline: 3px solid #fff7c5;
+  outline-offset: 3px;
+}
+.quest.ui38 .start421 button:disabled {
+  cursor: default;
+}
+.quest.ui38 .start421 :is(button:enabled:hover, button[data-pad38]) {
+  filter: brightness(1.13);
+}
+.quest.ui38 .start421 button:active:enabled {
+  transform: translateY(1px);
+}
+.quest.ui38 .sunrise421 {
+  min-height: clamp(99px, 15dvh, 138px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: 8px 8px 8px 12px;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(circle at 10% 50%, #f9cf681c, transparent 29%), #07292e;
+}
+.quest.ui38 .start421 .wood421 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-fit: cover;
+  opacity: 0.66;
+}
+.quest.ui38 .sunrise421::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 0%, #06252ced 27%, #06252ceb 63%, #06252ca8);
+}
+.quest.ui38 .lantern421 {
+  width: clamp(56px, 7vw, 86px);
+  flex: none;
+  filter: drop-shadow(0 0 10px #fed35485);
+}
+.quest.ui38 .sunrise421 h1 {
+  font: 600 clamp(1.36rem, 2.2vw, 1.92rem) / 1.29 var(--heading);
+  margin: 3px 0;
+  color: #fff5d9;
+}
+.quest.ui38 .sunrise421 small {
+  color: var(--lantern);
+  font: 600 0.96rem/1.4 var(--body38);
+}
+.quest.ui38 .sunrise421 span {
+  font-size: 0.9rem;
+  color: #d5f3e8;
+  line-height: 1.42;
+}
+.quest.ui38 .jump421 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 9px;
+}
+.quest.ui38 .start421 .jump421 button {
+  min-height: clamp(53px, 7.5dvh, 68px);
+  font: 500 clamp(0.98rem, 1.34vw, 1.15rem) / 1.35 var(--heading);
+  background: linear-gradient(#1e665d, #114c48);
+  box-shadow:
+    inset 0 0 0 1px #7fbba184,
+    inset 0 -4px #052d35;
+}
+.quest.ui38 .start421 .jump421 .go421 {
+  background: var(--light40);
+  color: var(--nut);
+  font-size: clamp(1.13rem, 1.72vw, 1.4rem);
+  box-shadow: var(--glow40);
+}
+.quest.ui38 .jump421 img {
+  width: 26px;
+  height: 26px;
+}
+.quest.ui38 .railHead421,
+.quest.ui38 .next421 > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.quest.ui38 .railHead421 b {
+  font: 500 1.15rem/1.4 var(--heading);
+  color: var(--paper421);
+}
+.quest.ui38 .railHead421 small {
+  font-size: 0.86rem;
+  color: #c6e7dc;
+}
+.quest.ui38 .trail421 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(3px, 0.47vw, 8px);
+}
+.quest.ui38 .start421 .lamp421 {
+  white-space: nowrap;
+  gap: 2px;
+  flex-direction: column;
+  background: linear-gradient(#145456, #103f45);
+  padding: 8px 0;
+  box-shadow:
+    inset 0 -3px #06242d,
+    inset 0 0 0 1px #94d4b987;
+  font-size: 0.87rem;
+}
+.quest.ui38 .start421 .lamp421 img {
+  width: clamp(34px, 3.4vw, 46px);
+  height: clamp(34px, 3.4vw, 46px);
+  filter: drop-shadow(0 2px 1px #071e2a63);
+}
+.quest.ui38 .lamp421 small {
+  font: 500 0.82rem/1.45 var(--body38);
+  color: #a8ecd4;
+}
+.quest.ui38 .start421 .lamp421[data-file="2"] {
+  background: linear-gradient(#534675, #302d54);
+  box-shadow:
+    inset 0 0 0 1px #beadff80,
+    inset 0 -3px #221d41;
+}
+.quest.ui38 .lamp421[data-file="2"] small {
+  color: #f2dbff;
+}
+.quest.ui38 .start421 .lamp421[data-current="true"] {
+  color: #ffe79a;
+  box-shadow:
+    inset 0 0 0 2px var(--lantern),
+    inset 0 -5px #d7933440,
+    0 0 16px #ffb8331f;
+}
+.quest.ui38 .start421 .lamp421:disabled {
+  opacity: 1;
+  color: #b1d2c9;
+  background: repeating-linear-gradient(135deg, #092f34 0 6px, #082c33 6px 12px);
+  box-shadow: inset 0 0 0 1px #7ebea62e;
+}
+.quest.ui38 .start421 .lamp421:disabled img {
+  padding: 5px;
+}
+.quest.ui38 .start421 .lamp421:disabled small {
+  color: #b1d2c9;
+}
+.sr421 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.quest.ui38 .next421 {
+  font-size: 0.9rem;
+  color: #d8eee6;
+}
+.quest.ui38 .next421 strong {
+  color: var(--lantern);
+  font-variant-numeric: tabular-nums;
+}
+.quest.ui38 .next421 img {
+  width: 21px;
+  height: 21px;
+}
+.quest.ui38 .next421 span {
+  flex: 1;
+}
+.quest.ui38 .mile421 {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 8px 3px 0;
+}
+.quest.ui38 .mile421 i {
+  flex: 1;
+  background: #40716f;
+  height: 5px;
+  border-radius: 1px;
+  position: relative;
+}
+.quest.ui38 .mile421 i[data-gate="true"]::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  transform: rotate(45deg);
+  width: 7px;
+  height: 7px;
+  background: inherit;
+  box-shadow: 0 0 0 1.3px #ebd794;
+}
+.quest.ui38 .mile421 i[data-on="true"] {
+  background: var(--lantern);
+}
+.quest.ui38 .start421 .transfer421 {
+  font-size: 0.95rem;
+  min-height: 44px;
+  border-radius: 0;
+  border-bottom: 1px solid #a2ded02e;
+  color: #e3f1dd;
+}
+.quest.ui38 .transfer421 img {
+  width: 23px;
+  height: 23px;
+}
+.quest.ui38 .start421 footer {
+  font: 500 0.82rem/1.35 var(--body38);
+  color: #afcfc8;
+  text-align: center;
+  letter-spacing: 0.09em;
+}
+.quest.ui38 .course421 {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.quest.ui38 .q-modal .course421 :is(h2, b, small, p) {
+  text-shadow: none;
+  line-height: 1.48;
+  margin: 0;
+  color: var(--ink38) !important;
+}
+.quest.ui38 .course421 .line-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 7px 10px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.quest.ui38 .course421 .line-choice:disabled {
+  background: #e7d4b8 !important;
+  opacity: 1;
+  filter: none;
+}
+.quest.ui38 .course421 .line-choice img {
+  width: 38px;
+  height: 38px;
+}
+.quest.ui38 .course421 .line-choice small,
+.quest.ui38 .q-panel button.mapLesson421 small {
+  display: block;
+  font-size: 0.84rem;
+}
+.quest.ui38 .course421 .line-choice[data-done="true"] {
+  background: #d7f3d6 !important;
+}
+.quest.ui38 .course421 .line-choice strong img {
+  width: 22px;
+  height: 22px;
+}
+.quest.ui38 .course421 .line-choice strong {
+  color: #14604a !important;
+  font-size: 1.25rem;
+  margin-left: auto;
+}
+.quest.ui38 .exercise421 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(125deg, #0c5046, #062b33);
+  border-radius: 7px;
+  min-height: 104px;
+  padding: 12px;
+}
+.quest.ui38 .q-modal .course421 .exercise421 b {
+  color: #ffedb7 !important;
+  font-size: 1.12rem;
+}
+.quest.ui38 .exercise421 img {
+  width: 72px;
+  height: 72px;
+}
+.quest.ui38 .steps421 {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+  text-align: center;
+}
+.quest.ui38 .steps421 span {
+  flex: 1;
+  background: #ead7bc;
+  border-radius: 4px;
+  color: #563920;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  padding: 5px 1px;
+  font-weight: 600;
+}
+.quest.ui38 .steps421 span[data-done="true"] {
+  background: #bef0cf;
+  color: #134e40;
+}
+.quest.ui38 .steps421 span[data-active="true"] {
+  background: #115249;
+  color: #fff1c8;
+}
+.quest.ui38 .q-panel button.mapLesson421,
+.quest.ui38 .more421 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  min-height: 52px;
+  width: 100%;
+  margin-block: 4px;
+  padding: 8px 11px;
+  background: #13504b !important;
+  box-shadow: inset 3px 0 #81e7b4;
+  border: 0 !important;
+  border-radius: 6px;
+  color: #fff4d6 !important;
+}
+.quest.ui38 .q-panel button.mapLesson421 img {
+  width: 32px;
+  height: 32px;
+}
+.quest.ui38 .q-panel button.mapLesson421 span:first-of-type,
+.quest.ui38 .more421 span {
+  flex: 1;
+}
+.quest.ui38 .q-panel button.mapLesson421 b,
+.quest.ui38 .more421 span {
+  color: #ffedbe !important;
+}
+.quest.ui38 .q-panel button.mapLesson421 small {
+  color: #dbf6ec !important;
+  font-size: 0.86rem;
+}
+.quest.ui38 .more421 button {
+  background: var(--light40) !important;
+  border-radius: 5px;
+  color: var(--ink38) !important;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 6px 10px;
+}
+.quest.ui38 .q-panel.lobby6 .path-grid[data-intro="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.quest.ui38 .q-panel.lobby6 .mode-list[data-intro="true"] {
+  grid-template-columns: 1fr !important;
+}
+.quest.ui38 .q-panel.map .hub27[data-intro="true"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quest.ui38:not(.still) .lantern421 {
+    animation: swing421 5s ease-in-out infinite;
+    transform-origin: 50% 4%;
+  }
+  @keyframes swing421 {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(5deg);
+    }
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.ui38.title34:has(.start421) {
+    --scene: clamp(158px, 100dvh - 480px, 49dvh);
+    padding-inline: 10px;
+    justify-content: flex-start;
+  }
+  .quest.ui38 .start421 {
+    width: min(100%, 502px);
+    padding: 14px;
+    gap: 8px;
+  }
+  .quest.ui38 .sunrise421 {
+    min-height: 93px;
+    padding: 7px 10px;
+    gap: 7px;
+  }
+  .quest.ui38 .sunrise421 h1 {
+    font-size: 1.35rem;
+  }
+  .quest.ui38 .sunrise421 span,
+  .quest.ui38 .next421 {
+    font-size: 0.86rem;
+  }
+  .quest.ui38 .start421 .lamp421 {
+    font-size: 0.82rem;
+    min-height: 84px;
+  }
+  .quest.ui38 .start421 .jump421 button {
+    gap: 5px;
+  }
+  .quest.ui38 .jump421 img {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .quest.ui38 .start421 {
+    padding: 11px;
+  }
+  .quest.ui38 .railHead421 small {
+    font-size: 0.82rem;
+  }
+  .quest.ui38 .trail421 {
+    gap: 3px;
+  }
+  .quest.ui38 .lamp421 small {
+    font-size: 0.82rem;
+  }
+  .quest.ui38 .lantern421 {
+    width: 45px;
+  }
+  .quest.ui38 .start421 .jump421 button {
+    font-size: 0.91rem;
+  }
+  .quest.ui38 .jump421 img {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-height: 600px) {
+  .quest.ui38 .start421 {
+    gap: 6px;
+    padding: 11px;
+  }
+  .quest.ui38 .start421 footer {
+    display: none;
+  }
+  .quest.ui38 .sunrise421 {
+    min-height: 68px;
+    padding-block: 4px;
+  }
+  .quest.ui38 .sunrise421 h1 {
+    font-size: 1.14rem;
+  }
+  .quest.ui38 .sunrise421 small,
+  .quest.ui38 .sunrise421 span {
+    font-size: 0.82rem;
+  }
+  .quest.ui38 .start421 .jump421 button {
+    min-height: 44px;
+  }
+  .quest.ui38 .start421 .transfer421 {
+    min-height: 44px;
+  }
+  .quest.ui38 .start421 .lamp421 {
+    padding: 4px 0;
+    min-height: 70px;
+  }
+  .quest.ui38 .start421 .lamp421 img {
+    width: 26px;
+    height: 26px;
+  }
+  .quest.ui38 .railHead421 b {
+    font-size: 1rem;
+  }
+  .quest.ui38 .next421 {
+    font-size: 0.84rem;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 3/2) {
+  .quest.ui38.title34:has(.start421) {
+    padding: 7px 3vw;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: safe center;
+  }
+  .quest.ui38 .start421 {
+    width: clamp(336px, 49vw, 460px);
+  }
+  .quest.ui38 .lantern421 {
+    width: 45px;
+  }
+  .quest.ui38 .jump421 img {
+    width: 21px;
+    height: 21px;
+  }
+}

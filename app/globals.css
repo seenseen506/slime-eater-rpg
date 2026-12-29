@@ -1,0 +1,1512 @@
+@import "@fontsource/kanit/thai-500.css";
+@import "@fontsource/kanit/thai-600.css";
+@import "@fontsource/noto-sans-thai/thai-500.css";
+@import "@fontsource/noto-sans-thai/thai-700.css";
+@import "@fontsource/fredoka/latin-600.css";
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --cream: #fff6d6;
+  --gold: #ffda76;
+  --muted: #cedfdc;
+  --deep: #071f26;
+  --heading: Fredoka, Kanit, sans-serif;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body,
+button {
+  font:
+    500 1rem/1.5 Fredoka,
+    "Noto Sans Thai",
+    sans-serif;
+  color: white;
+}
+body {
+  background: #041a22;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    filter 0.18s,
+    transform 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  button:enabled:hover {
+    filter: brightness(1.16);
+    transform: translateY(-2px);
+  }
+}
+button:enabled:active {
+  transform: scale(0.98);
+}
+svg {
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: middle;
+  flex: none;
+  stroke-width: 2.25;
+}
+h1,
+h2,
+h3,
+b,
+strong {
+  font-family: var(--heading);
+  font-weight: 600;
+  line-height: 1.35;
+}
+small {
+  font-size: 0.875rem;
+}
+.grove {
+  --accent: #76ffc2;
+  --tint: 28, 223, 142;
+  --wash: #104939;
+}
+.ember {
+  --accent: #ff9860;
+  --tint: 255, 111, 55;
+  --wash: #442923;
+}
+.prism {
+  --accent: #ce9dff;
+  --tint: 182, 113, 255;
+  --wash: #362651;
+}
+.game {
+  --scene: url(/art/zone1.webp);
+  --gap: clamp(12px, 1.9dvh, 23px);
+  position: relative;
+  isolation: isolate;
+  min-height: max(100dvh, 670px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(88px, 12dvh, 150px) 0 clamp(50px, 7dvh, 100px);
+  overflow: hidden;
+}
+.zone2 {
+  --scene: url(/art/zone2.webp);
+}
+.zone3 {
+  --scene: url(/art/zone3.webp);
+}
+.world {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, #02141e47, transparent 17%, transparent 69%, #01131ade),
+    linear-gradient(90deg, transparent 42%, #00121f1c 53%, #01142185 66%, #0114214f),
+    var(--scene) 31% center/max(100%, 141dvh) 100% no-repeat;
+}
+.world:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 27% 42%, transparent 33%, #00141b26 78%, #00142170);
+}
+.dust,
+.hit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dust i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fffabc;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px #ffdb4aab;
+  animation: fly 7s infinite ease-in-out alternate;
+}
+.dust i:nth-child(3n) {
+  width: 9px;
+  height: 12px;
+  clip-path: polygon(50% 0, 63% 38%, 100% 50%, 63% 62%, 50% 100%, 37% 62%, 0 50%, 37% 38%);
+}
+@keyframes fly {
+  0% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate(3vw, -10vh);
+    opacity: 0.32;
+  }
+}
+/* Only the classic game's outer HUD floats over the world. */
+:where(.game) > header,
+:where(.game) > footer {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+:where(.game) > header {
+  top: clamp(15px, 3dvh, 45px);
+  align-items: flex-start;
+}
+.logo {
+  width: clamp(220px, 21vw, 350px);
+  filter: drop-shadow(0 4px 5px #0015138a);
+  transform: rotate(-3deg);
+}
+.tools,
+.tools button,
+.score,
+.rotate,
+.skill-info,
+.special,
+.medal,
+.difficulty,
+.difficulty div,
+.difficulty button,
+.primary,
+.guild-card,
+.guild-card h2,
+.title,
+.turn,
+.turn span,
+.turn button,
+.tip,
+.entry,
+.setting,
+.close,
+.progress p,
+.meter,
+.stats,
+.log-line,
+.intent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tools {
+  pointer-events: auto;
+  gap: clamp(8px, 0.85vw, 16px);
+  --s: clamp(42px, 5.5dvh, 56px);
+}
+.tools button,
+.score,
+.close {
+  height: var(--s);
+  border: 1px solid #a3c2b45c;
+  background: linear-gradient(165deg, #203e40ed, #081b23ec);
+  box-shadow:
+    inset 0 1px 2px #d0ffed1a,
+    0 3px 5px #0004;
+  color: var(--cream);
+  border-radius: 50%;
+  width: var(--s);
+}
+.tools button svg {
+  width: 51%;
+  height: 51%;
+}
+.score {
+  width: auto;
+  gap: 10px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-size: 0.94rem;
+}
+.score b,
+.score svg {
+  color: var(--gold);
+  font-size: 1.28rem;
+}
+.score svg {
+  width: 1.16em;
+  fill: #ffbe3936;
+}
+:where(.game) > footer {
+  bottom: 2%;
+  color: #c6e0d9a6;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+:where(.game) > footer b {
+  margin-left: 5px;
+}
+.stage,
+.rotate,
+.special,
+.stats,
+.opponent {
+  position: absolute;
+  left: 31%;
+  translate: -50% 0;
+}
+.stage {
+  top: 61%;
+  translate: -50% -92.3%;
+  width: min(32vw, 52dvh);
+  aspect-ratio: 1;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.stage.duel {
+  width: min(52vw, 83dvh);
+  aspect-ratio: 2;
+  translate: -50% -92.3%;
+  pointer-events: none;
+}
+.shadow {
+  position: absolute;
+  width: 77%;
+  height: 15%;
+  left: 50%;
+  top: 92%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #102918e6 20%, #102412ad 48%, transparent 71%);
+  filter: blur(3px);
+}
+.duel .shadow {
+  left: 27%;
+  width: 40%;
+}
+.duel .other {
+  left: 72%;
+}
+.standin {
+  position: absolute;
+  width: 74%;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 3px #003e1e4d);
+}
+.duel .standin {
+  width: 36%;
+  left: 27%;
+}
+.duel .foe,
+.duel .bee {
+  left: 72%;
+  border-radius: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  bottom: 9%;
+}
+.duel .bee {
+  font-size: min(10vw, 7rem);
+  text-align: center;
+}
+.rendered .standin {
+  visibility: hidden;
+}
+.rotate {
+  top: 69%;
+  gap: 7px;
+  border: 1px solid #fff3;
+  padding: 5px 14px;
+  color: white;
+  background: #102329ab;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+.special,
+.stats,
+.opponent {
+  top: 84.5%;
+  translate: -50% -50%;
+  width: min(41vw, 530px);
+  border: 1px solid #b9d1c760;
+  border-radius: 19px;
+  background: linear-gradient(110deg, #082527f5, #061822e8);
+  box-shadow:
+    0 6px 20px #00101175,
+    inset 0 1px 1px #fff1;
+  backdrop-filter: blur(12px);
+  padding: clamp(13px, 2dvh, 24px) clamp(15px, 1.6vw, 25px);
+  text-align: left;
+  gap: 14px;
+  justify-content: space-between;
+}
+.skill-info {
+  gap: 16px;
+}
+.medal {
+  flex: none;
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: radial-gradient(circle at 50% 75%, rgba(var(--tint), 0.36), #132126);
+  color: var(--accent);
+  box-shadow: 0 0 18px rgba(var(--tint), 0.19);
+}
+.medal svg {
+  font-size: 1.35rem;
+  fill: rgba(var(--tint), 0.26);
+}
+.skill-info h3,
+.stats h3 {
+  color: var(--accent);
+  font-size: 1.26rem;
+  margin-bottom: 3px;
+}
+.skill-info h3 span,
+.choices h3 span {
+  display: inline-block;
+  font-size: 0.875rem;
+  margin-left: 7px;
+  padding: 2px 8px;
+  color: #8ee6ff;
+  background: #1b4356;
+  border-radius: 8px;
+  vertical-align: middle;
+}
+.special > svg,
+.stats > svg {
+  color: #b2c6c4;
+}
+.skill-info p,
+.choices p {
+  font-size: 0.94rem;
+  color: #daebe9;
+}
+.menu {
+  width: min(36.5%, 560px);
+  margin-left: 77%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  animation: enter 0.32s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0.1;
+    transform: translateY(8px);
+  }
+}
+.title {
+  color: var(--cream);
+  text-shadow: 0 3px 3px #0007;
+  font-size: clamp(2rem, min(3.05vw, 5.2dvh), 3.4rem);
+  gap: 22px;
+  text-align: center;
+}
+.title i {
+  position: relative;
+  background: linear-gradient(90deg, transparent, #f4d48f);
+  height: 2px;
+  flex: 1;
+}
+.title i:after,
+.primary:after,
+.primary:before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  right: 0;
+  top: 50%;
+  translate: 50% -50%;
+  rotate: 45deg;
+  background: var(--gold);
+  box-shadow: -6px 6px 0 -2.5px #ffdb8b;
+}
+.title i:last-child {
+  rotate: 180deg;
+}
+.intro,
+.mode-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(0.96rem, 1.21vw, 1.15rem);
+  margin-top: calc(var(--gap) * -0.76);
+  text-shadow: 0 2px 4px #001;
+}
+.roster,
+.choices {
+  display: grid;
+  gap: clamp(11px, 1.7dvh, 20px);
+}
+.roster {
+  margin: clamp(4px, 0.85dvh, 10px) 0;
+}
+.guild-card,
+.choices button,
+.skills button,
+.signature,
+.devour {
+  border-radius: 20px;
+  border: 1.5px solid #90afaf66;
+  background: linear-gradient(115deg, var(--wash), #142733 66%, #10222be6);
+  box-shadow:
+    inset 0 2px 2px #c8f7ff0d,
+    0 5px 10px #0003;
+  text-align: left;
+}
+.guild-card {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(94px, 12.3dvh, 142px);
+  padding: 8px 5% 8px 3%;
+  gap: 4%;
+  justify-content: flex-start;
+}
+.guild-card:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 36% 120% at 13% 84%, rgba(var(--tint), 0.34), transparent);
+  border-radius: inherit;
+}
+.guild-card[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    inset 0 0 26px rgba(var(--tint), 0.21),
+    0 0 21px rgba(var(--tint), 0.19);
+  background: linear-gradient(110deg, var(--wash), #0b2e30 95%);
+}
+.guild-card img {
+  width: 23%;
+  height: clamp(75px, 10.5dvh, 123px);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px #00141a6b);
+  transition: transform 0.3s;
+}
+.guild-card[aria-pressed="true"] img {
+  transform: scale(1.08);
+}
+.guild-card h2 {
+  justify-content: flex-start;
+  gap: 8px;
+  color: var(--accent);
+  font-size: clamp(1.3rem, min(1.85vw, 3.4dvh), 1.95rem);
+  margin-bottom: 4px;
+}
+.guild-card h2 svg {
+  width: 0.94em;
+  height: 0.94em;
+  fill: rgba(var(--tint), 0.24);
+}
+.guild-card p {
+  color: #edf4f5;
+  font-size: clamp(0.9rem, 1.16vw, 1.15rem);
+}
+.guild-card i {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(23px, 2vw, 31px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #09182382;
+  border: 2px solid #acc4d169;
+}
+.guild-card[aria-pressed="true"] i {
+  color: #06372a;
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(var(--tint), 0.33);
+}
+.guild-card i svg {
+  width: 84%;
+  height: 84%;
+}
+.difficulty {
+  gap: 5%;
+  margin-bottom: 5px;
+}
+.difficulty b {
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  color: var(--cream);
+}
+.difficulty div {
+  flex: 1;
+  border-radius: 15px;
+  padding: 4px;
+  background: #031318b8;
+  border: 1px solid #97b4b54a;
+}
+.difficulty button {
+  gap: 6px;
+  flex: 1;
+  font-family: var(--heading);
+  color: #b9cacb;
+  height: clamp(35px, 4.7dvh, 50px);
+  border-radius: 11px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.difficulty svg {
+  width: 1.1em;
+}
+.difficulty button[aria-pressed="true"] {
+  color: var(--gold);
+  background: linear-gradient(#594b31, #3a3423);
+  border-color: #f8cc66aa;
+}
+.mode-note {
+  font-size: 0.9rem;
+}
+.primary {
+  position: relative;
+  gap: 12px;
+  width: 100%;
+  font: 600 clamp(1.5rem, min(2.1vw, 3.45dvh), 2rem) var(--heading);
+  color: #502809;
+  background: linear-gradient(#ffeb90, #ffca47 55%, #ffae24);
+  border: 2px solid #ffe79b;
+  box-shadow:
+    inset 0 2px #fff9c5,
+    inset 0 -3px #fba625,
+    0 5px #a14e11,
+    0 8px 12px #0007,
+    0 0 26px #ffd03636;
+  border-radius: 18px;
+  min-height: clamp(60px, 8.3dvh, 84px);
+  text-shadow: 0 1px #ffe597;
+}
+.primary:after,
+.primary:before {
+  right: 7%;
+  background: #c27d23;
+  box-shadow: 6px -6px 0 -2px #c27d23;
+}
+.primary:before {
+  left: 7%;
+  translate: -50% -50%;
+  rotate: 225deg;
+}
+.primary svg {
+  width: 1.07em;
+}
+.primary:disabled {
+  filter: grayscale(0.5);
+}
+.run .menu {
+  gap: clamp(9px, 1.35dvh, 16px);
+}
+.run .title {
+  font-size: clamp(1.8rem, 2.5vw, 2.7rem);
+  margin: 12px 0;
+}
+.run .intro {
+  margin: -10px 0 10px;
+}
+.progress > div,
+.turn,
+.meter,
+.stats,
+.entry,
+.setting {
+  justify-content: space-between;
+  gap: 9px;
+}
+.progress > div {
+  display: flex;
+  align-items: center;
+  color: #e8f1ec;
+}
+.progress strong,
+.turn b,
+.progress p b {
+  color: var(--gold);
+}
+.progress strong {
+  font-size: 1.35rem;
+}
+.progress small {
+  margin-left: auto;
+}
+.progress .track {
+  margin: 7px 0 12px;
+  gap: 5px;
+}
+.track i {
+  flex: 1;
+  height: 6px;
+  border-radius: 8px;
+  background: #ffffff30;
+}
+.track .lit {
+  background: linear-gradient(90deg, #ffba3d, #ffdf85);
+}
+.progress p,
+.tip,
+.log-line {
+  font-size: 0.94rem;
+  justify-content: flex-start;
+  gap: 9px;
+  color: #d6e8eb;
+}
+.progress p b {
+  flex: none;
+}
+.progress p svg {
+  color: var(--gold);
+}
+.opponent {
+  top: 23%;
+  width: min(37vw, 440px);
+  padding: 13px 20px;
+  display: block;
+}
+.opponent h3,
+.stats h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.opponent h3 b {
+  margin-left: auto;
+  font-size: 1rem;
+  color: #ffc5cb;
+}
+.opponent small,
+.stats small {
+  color: #d1dcd9;
+}
+.bar {
+  height: 12px;
+  border-radius: 20px;
+  background: #021019;
+  position: relative;
+  box-shadow: 0 0 0 1px #ffffff36;
+}
+.bar i {
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(#85ff92, #26c47b);
+  height: 100%;
+  transition: width 0.33s;
+}
+.blue i {
+  background: linear-gradient(#6ae8ff, #1686de);
+}
+.red {
+  margin: 8px 0;
+}
+.red i {
+  background: linear-gradient(#ff9c84, #f24258);
+}
+.red em {
+  position: absolute;
+  width: 4px;
+  top: -3px;
+  bottom: -3px;
+  background: #f8c4ff;
+  border: 1px solid #9613ff;
+  box-shadow: 0 0 5px #c883ff;
+}
+.intent {
+  justify-content: flex-start;
+  font-size: 0.92rem;
+  gap: 7px;
+  color: #ffcf83;
+}
+.intent span {
+  color: #fff;
+}
+.stats {
+  width: min(39vw, 480px);
+  gap: 16px;
+}
+.stats img {
+  width: 18%;
+}
+.stats > div,
+.meter .bar,
+.entry div {
+  flex: 1;
+}
+.meter {
+  margin-top: 6px;
+  color: #91ffae;
+}
+.meter:last-child {
+  color: #89ddff;
+}
+.meter b {
+  min-width: 66px;
+  text-align: right;
+  color: #fff;
+}
+.meter svg {
+  fill: currentColor;
+  width: 17px;
+}
+.hit b,
+.hit > svg {
+  position: absolute;
+  left: 41%;
+  top: 40%;
+  color: #ffef90;
+  animation: hit 1s both;
+  font-size: 3.4rem;
+  text-shadow:
+    0 3px 2px #4e0c02,
+    0 0 8px #541a02;
+}
+.hit b:nth-child(2),
+.hit > svg {
+  left: 19%;
+  color: #fff;
+  animation-delay: 0.24s;
+}
+.hit > svg {
+  color: #9ff8ff;
+  filter: drop-shadow(0 0 5px #048dff);
+}
+@keyframes hit {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+}
+.turn {
+  font-size: 1.125rem;
+  margin-top: 4px;
+}
+.turn span {
+  font-size: 1rem;
+  gap: 6px;
+}
+.turn svg {
+  color: #93d8ff;
+}
+.turn i {
+  background: #364555;
+  width: 11px;
+  aspect-ratio: 1;
+  rotate: 45deg;
+  border-radius: 2px;
+}
+.turn i.on {
+  background: #ffb94a;
+  box-shadow: 0 0 8px #ffb019;
+}
+.turn button {
+  width: 40px;
+  height: 36px;
+  background: #fff1;
+  border-radius: 10px;
+}
+.turn button svg {
+  color: var(--cream);
+}
+.tip {
+  padding: 9px 12px;
+  background: #133438e3;
+  border-radius: 12px;
+  color: #fff3bf;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.skills button,
+.signature,
+.devour,
+.choices button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 1.8dvh, 20px) 16px;
+  background: linear-gradient(120deg, #1a3a43f5, #10222ef0);
+  border-radius: 16px;
+}
+.skills button {
+  gap: 6px;
+  align-items: flex-start;
+  flex-direction: column;
+  --skill: #64efff;
+}
+.skills .flame {
+  --skill: #ffa758;
+}
+.skills .guard {
+  --skill: #86baff;
+}
+.skills .bite {
+  --skill: #c79aff;
+}
+.skills svg {
+  color: var(--skill);
+  width: 26px;
+  height: 26px;
+}
+.skills b,
+.signature b,
+.devour b {
+  font-size: 1.125rem;
+}
+.skills small,
+.signature small,
+.devour small {
+  display: block;
+  color: #dbeae9;
+  margin-top: 2px;
+}
+.menu em {
+  font-size: 0.875rem;
+  font-style: normal;
+  color: #91e5fe;
+  margin-left: auto;
+}
+.skills em {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+}
+.signature {
+  border-color: rgba(var(--tint), 0.65);
+  background: linear-gradient(110deg, var(--wash), #132932);
+}
+.signature > svg,
+.devour > svg,
+.choices svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent);
+}
+.signature b {
+  color: var(--accent);
+}
+.devour {
+  background: linear-gradient(110deg, #3f295b, #211e38);
+  border-color: #ac7ffb;
+}
+.devour svg,
+.devour b {
+  color: #ecc2ff;
+}
+.menu button:disabled {
+  opacity: 0.62;
+}
+.menu button.ready {
+  border-color: #ffde6b;
+  box-shadow:
+    inset 0 0 14px #ffd53357,
+    0 0 13px #ffe76052;
+}
+.log-line {
+  white-space: nowrap;
+  overflow: hidden;
+  color: #c7d5d7;
+}
+.choices button {
+  padding: clamp(15px, 2.65dvh, 28px) 5%;
+  gap: 1.3rem;
+}
+.choices button:hover {
+  border-color: var(--gold);
+}
+.choices h3 {
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin: 0 0 4px;
+}
+.choices svg {
+  color: var(--gold);
+}
+.choices h3 span {
+  color: var(--accent);
+  background: var(--wash);
+}
+.result {
+  text-align: center;
+}
+.result > svg {
+  color: var(--gold);
+  width: 95px;
+  height: 95px;
+}
+.result h2 {
+  font-size: 2rem;
+  color: var(--gold);
+  margin: 20px 0 5px;
+}
+.result .primary {
+  margin-top: 20px;
+}
+.traits {
+  margin-top: 12px;
+}
+.traits b {
+  color: var(--accent);
+}
+dialog {
+  padding: 0;
+  width: min(92vw, 560px);
+  max-height: 85dvh;
+  background: #0b222c;
+  color: white;
+  border: 1px solid #7e9e96;
+  border-radius: 24px;
+  box-shadow: 0 28px 100px #0009;
+}
+dialog::backdrop {
+  background: #00141fb3;
+  backdrop-filter: blur(6px);
+}
+article {
+  padding: clamp(20px, 3.5vw, 36px);
+}
+.close {
+  float: right;
+  --s: 36px;
+}
+article h2 {
+  margin-bottom: 18px;
+  color: var(--cream);
+}
+article h3 {
+  margin: 18px 0 4px;
+  color: var(--gold);
+}
+article p {
+  color: #d3e3e1;
+  line-height: 1.65;
+  margin: 9px 0;
+}
+article .primary {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  min-height: 50px;
+}
+.setting,
+.entry,
+.abandon {
+  width: 100%;
+  padding: 12px 0;
+  border-top: 1px solid #ffffff23;
+}
+.setting b {
+  color: #aebbc0;
+}
+.setting[aria-pressed="true"] b,
+.entry > svg:first-of-type {
+  color: var(--accent);
+}
+.entry img,
+.entry span {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 13px;
+  text-align: center;
+  font-size: 2rem;
+}
+.entry p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.abandon {
+  color: #ff988f;
+}
+.calm * {
+  animation: none !important;
+  transition: none !important;
+}
+.calm .hit {
+  display: none;
+}
+@media (min-width: 1800px) {
+  .menu {
+    width: min(36%, 655px);
+  }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .menu {
+    width: 41%;
+  }
+  .guild-card {
+    gap: 3%;
+    padding-right: 4%;
+  }
+  .guild-card img {
+    width: 21%;
+  }
+  .world {
+    background-size:
+      auto,
+      auto,
+      max(100%, 130dvh) 100%;
+  }
+  .skills button {
+    padding: 10px;
+  }
+  .skills small {
+    font-size: 0.845rem;
+  }
+  .difficulty {
+    gap: 12px;
+  }
+  .difficulty button {
+    font-size: 0.94rem;
+  }
+}
+@media (min-width: 961px) and (max-height: 760px) {
+  .game {
+    --gap: 10px;
+    padding: 80px 0 38px;
+    min-height: max(100dvh, 640px);
+  }
+  .guild-card {
+    min-height: 84px;
+  }
+  .guild-card img {
+    height: 68px;
+  }
+  .roster {
+    gap: 10px;
+  }
+  .header {
+    top: 12px;
+  }
+  .skills button {
+    padding: 10px 14px 9px;
+  }
+  .skills svg {
+    width: 22px;
+    height: 22px;
+  }
+  .skills em {
+    top: 10px;
+  }
+  .signature,
+  .devour {
+    padding: 10px 16px;
+  }
+  .run .menu {
+    gap: 8px;
+  }
+  .run .title {
+    margin: 4px 0;
+  }
+  .progress .track {
+    margin: 5px 0;
+  }
+  .turn {
+    margin: 0;
+  }
+}
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .game {
+    --sky: clamp(345px, 46dvh, 540px);
+    --gap: 11px;
+    min-height: 100dvh;
+    justify-content: flex-start;
+    padding: var(--sky) 0 0;
+    background: linear-gradient(#07252b, #04171f);
+  }
+  .world {
+    bottom: auto;
+    height: calc(var(--sky) * 1.22);
+    background:
+      linear-gradient(#00172555, transparent 22%, transparent 50%, #07232a 82%, #062129),
+      var(--scene) 0 0/100% 100% no-repeat;
+    background-size:
+      auto,
+      calc(var(--sky) * 2.18) 100%;
+    background-position:
+      center,
+      calc(50% + var(--sky) * 0.414) center;
+  }
+  .world:before {
+    background: linear-gradient(transparent 67%, #06232a 82%, transparent);
+  }
+  :where(.game) > header {
+    top: 12px;
+  }
+  .logo {
+    width: clamp(126px, 30vw, 205px);
+  }
+  .tools {
+    --s: 39px;
+    gap: 6px;
+  }
+  .score {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .score span,
+  :where(.game) > footer span:last-child {
+    display: none;
+  }
+  .score b,
+  .score svg {
+    font-size: 1rem;
+  }
+  .stage,
+  .rotate,
+  .special,
+  .opponent,
+  .stats {
+    left: 50%;
+  }
+  .stage {
+    width: min(68vw, calc(var(--sky) * 0.63));
+  }
+  .rotate {
+    display: none;
+  }
+  .special,
+  .stats {
+    top: 73%;
+    translate: -50% 0;
+    width: min(91vw, 530px);
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 15px;
+  }
+  .special {
+    height: calc(var(--sky) * 0.19);
+    min-height: 70px;
+  }
+  .medal {
+    width: 40px;
+  }
+  .medal svg {
+    width: 60%;
+  }
+  .skill-info {
+    gap: 11px;
+  }
+  .skill-info h3,
+  .stats h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0;
+  }
+  .skill-info p {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .menu {
+    width: min(91%, 550px);
+    margin: 0 auto;
+    translate: none;
+    padding-bottom: 35px;
+  }
+  .title,
+  .run .title {
+    font-size: 1.7rem;
+  }
+  .intro,
+  .mode-note {
+    font-size: 0.9rem;
+  }
+  .roster {
+    gap: 9px;
+    margin: 0;
+  }
+  .guild-card {
+    min-height: 72px;
+    padding: 5px 4%;
+    gap: 4%;
+    border-radius: 15px;
+  }
+  .guild-card img {
+    height: 61px;
+    width: 19%;
+  }
+  .guild-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1px;
+    gap: 6px;
+  }
+  .guild-card p {
+    font-size: 0.875rem;
+  }
+  .guild-card i {
+    width: 22px;
+  }
+  .difficulty {
+    gap: 11px;
+    margin: 1px 0;
+  }
+  .difficulty b {
+    font-size: 0.96rem;
+  }
+  .difficulty button {
+    font-size: 0.9rem;
+    gap: 4px;
+    height: 32px;
+  }
+  .primary {
+    min-height: 54px;
+    border-radius: 15px;
+    font-size: 1.4rem;
+  }
+  :where(.game) > footer {
+    position: static;
+    justify-content: center;
+    padding-bottom: 8px;
+  }
+  .stage.duel {
+    width: min(96vw, calc(var(--sky) * 1.025));
+  }
+  .opponent {
+    width: min(86vw, 420px);
+    top: calc(55px + var(--sky) * 0.015);
+    translate: -50% 0;
+    padding: 7px 14px;
+    border-radius: 14px;
+  }
+  .opponent h3,
+  .opponent h3 b {
+    font-size: 1rem;
+  }
+  .intent,
+  .opponent small {
+    font-size: 0.84rem;
+  }
+  .red {
+    margin: 5px 0;
+  }
+  .bar {
+    height: 9px;
+  }
+  .hit b {
+    left: 69%;
+    font-size: 2.1rem;
+  }
+  .hit b:nth-child(2),
+  .hit > svg {
+    left: 25%;
+  }
+  .stats {
+    top: 69%;
+    gap: 12px;
+  }
+  .stats img {
+    width: 55px;
+  }
+  .meter {
+    margin-top: 2px;
+    font-size: 0.875rem;
+  }
+  .run .menu {
+    gap: 8px;
+  }
+  .progress strong {
+    font-size: 1.15rem;
+  }
+  .progress p,
+  .log-line,
+  .tip {
+    font-size: 0.875rem;
+  }
+  .progress .track {
+    margin: 3px 0 6px;
+  }
+  .turn {
+    font-size: 1rem;
+    margin-top: 0;
+  }
+  .turn button {
+    height: 32px;
+  }
+  .tip {
+    padding: 6px 10px;
+  }
+  .skills {
+    gap: 7px;
+  }
+  .skills button,
+  .signature,
+  .devour {
+    padding: 9px 12px;
+    gap: 4px;
+    border-radius: 13px;
+  }
+  .skills svg {
+    width: 21px;
+    height: 21px;
+  }
+  .skills em {
+    right: 10px;
+    top: 9px;
+  }
+  .skills b,
+  .signature b,
+  .devour b {
+    font-size: 1.02rem;
+  }
+  .skills small {
+    font-size: 0.825rem;
+  }
+  .signature,
+  .devour {
+    gap: 10px;
+  }
+  .signature small,
+  .devour small {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .signature svg,
+  .devour svg {
+    width: 25px;
+  }
+}
+@media (max-width: 520px) {
+  .game {
+    --sky: clamp(324px, 42dvh, 414px);
+  }
+  .tools {
+    --s: 34px;
+    gap: 5px;
+  }
+  .tools button svg {
+    width: 58%;
+    height: 58%;
+  }
+  .score {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .logo {
+    width: 33vw;
+  }
+  .special > svg,
+  .stats > svg {
+    display: none;
+  }
+  .guild-card img {
+    width: 17%;
+  }
+  .special {
+    padding: 7px 11px;
+  }
+  .difficulty svg {
+    width: 15px;
+  }
+  .battle {
+    --sky: clamp(340px, 40dvh, 415px);
+  }
+}
+@media (max-width: 380px) {
+  .logo {
+    width: 29vw;
+  }
+  .tools {
+    gap: 4px;
+    --s: 32px;
+  }
+  .guild-card {
+    gap: 8px;
+    padding: 5px 9px;
+  }
+  .guild-card p {
+    font-size: 0.835rem;
+  }
+  .difficulty svg {
+    display: none;
+  }
+  .skills small {
+    font-size: 0.78rem;
+  }
+  .skills button {
+    padding: 8px;
+  }
+}
+.log-line span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.world:not(:has(.rendered)) .rotate {
+  display: none;
+}
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .special,
+  .stats {
+    top: 64%;
+    height: calc(var(--sky) * 0.218);
+    min-height: 74px;
+    padding-block: 6px;
+  }
+  .stats {
+    min-height: 81px;
+  }
+  .battle .menu {
+    padding-top: 10px;
+  }
+  .stage.duel {
+    width: min(96vw, calc(var(--sky) * 0.805));
+  }
+  .opponent {
+    top: calc(45px + var(--sky) * 0.027);
+  }
+  .lobby .menu {
+    padding-top: 10px;
+  }
+  .world {
+    background-size:
+      auto,
+      max(calc(var(--sky) * 2.18), 162vw) 100%;
+    background-position:
+      center,
+      calc(50% + max(var(--sky) * 0.414, 30.78vw)) center;
+  }
+}
+@media (max-width: 385px) {
+  .special .medal {
+    width: 33px;
+  }
+  .skill-info {
+    gap: 7px;
+  }
+  .skill-info p {
+    font-size: 0.81rem;
+  }
+}

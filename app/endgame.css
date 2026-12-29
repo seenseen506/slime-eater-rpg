@@ -1,0 +1,180 @@
+/* V31 · Preserve the parchment, pine and gold palette of the expedition journal. */
+.quest .lobby6 .mode-list button:nth-child(7) {
+  grid-column: 1/-1;
+}
+.quest .lobby6 .challenges31 {
+  margin: 7px 0;
+  padding: 8px;
+  background: #2c2020;
+  clip-path: var(--cut30);
+  color: var(--paper30);
+  line-height: 1.5;
+}
+.quest .challenges31 > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.quest .lobby6 .challenges31 button {
+  background: #57352b;
+  border: 1px solid #ab7251;
+  color: #ffecd4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.5;
+  font-size: 0.92rem;
+  padding: 6px 2px;
+  clip-path: var(--cut30);
+}
+.quest .lobby6 .challenges31 button[aria-pressed="true"] {
+  background: #ffe198;
+  color: #412319;
+  box-shadow: inset 0 -3px #c28743;
+}
+.quest .challenges31 img,
+.quest .seal31 img,
+.quest .kit31 img,
+.quest .trail31 img {
+  image-rendering: pixelated;
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.quest .challenges31 p {
+  margin: 7px 2px 0;
+}
+.quest .challenges31 small,
+.quest .law31 small {
+  display: block;
+  color: #ffdc95;
+}
+.quest .q-floor .law31,
+.quest .q-panel button.trail31 {
+  display: block;
+  width: 100%;
+  padding: 5px 9px;
+  background: #143f40;
+  color: #fff4da;
+  border: none;
+  border-left: 3px solid #eaa750;
+  text-align: left;
+  line-height: 1.48;
+  font-size: 0.94rem;
+}
+.quest .q-floor .law31 b {
+  color: #ffd284;
+}
+.quest .q-panel button.trail31 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  margin: 5px 0;
+}
+.quest .trail31 img {
+  width: 24px;
+  height: 24px;
+}
+.quest .q-modal .switcher.sub-switch12:has(button:nth-child(5)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.quest .q-modal .switcher.sub-switch12:has(button:nth-child(5)) button {
+  flex: 1 0 auto;
+  min-height: 36px;
+}
+.quest .book31,
+.quest .build31,
+.quest .ending31,
+.quest .seal31 {
+  line-height: 1.52;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quest .book31 h3 {
+  margin: 12px 0 4px;
+  color: var(--pine30);
+}
+.quest .book31 p,
+.quest .q-panel .ending31 p {
+  margin: 4px 0 9px;
+}
+.quest .book31 details,
+.quest .seal31,
+.quest .build31,
+.quest .ending31 {
+  background: #fff5de;
+  color: #44241b;
+  padding: 9px;
+  margin: 7px 0;
+  clip-path: var(--cut30);
+  border-bottom: 2px solid #c59263;
+}
+.quest .seal31 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.quest .seal31:not([data-earned="true"]) img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.quest .q-modal .inside6 .book31 summary {
+  cursor: pointer;
+  padding: 4px;
+  color: #134d4c;
+  font-weight: 600;
+}
+.quest .book31 details[open] {
+  background: #f6d59e;
+}
+.quest .book31 details .build31 {
+  margin-bottom: 0;
+}
+.quest .book31 summary small,
+.quest .build31 small {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.quest .ending31 > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  margin-bottom: 8px;
+  clip-path: var(--cut30);
+}
+.quest .q-panel .ending31 b,
+.quest .q-modal .book31 .ending31 b {
+  color: #85411b;
+  font-size: 1.25rem;
+}
+.quest .q-panel .summary-card13 :is(.ending31 p, .build31 small, .build31 b) {
+  color: #523224;
+  text-shadow: none;
+}
+.quest .kit31 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 6px;
+  padding-block: 7px;
+  border-top: 1px solid #dbba92;
+  margin-top: 5px;
+}
+.quest .kit31 > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #412319;
+}
+.quest .kit31 img {
+  width: 29px;
+  height: 29px;
+}

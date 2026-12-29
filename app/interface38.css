@@ -1,0 +1,1621 @@
+/* V38 • Field journal. Components use one timber edge, paper for choices,
+   pine for active controls, and gold for the action that advances the run. */
+.quest.ui38,
+.guide38 {
+  --paper38: #fff1ce;
+  --vellum38: #f5dfb3;
+  --ink38: #392317;
+  --timber38: #613822;
+  --pine38: #10463f;
+  --deep38: #092d2b;
+  --sun38: #ffda79;
+  --mint38: #a3f1cb;
+  --muted38: #684329;
+  --body38: "Noto Sans Thai", sans-serif;
+  --heading: "Chakra Petch", Kanit, "Noto Sans Thai", sans-serif;
+  --px: "Silkscreen", "Chakra Petch", sans-serif;
+  --step38: 4px;
+  --gap38: calc(2 * var(--step38));
+  --edge38: inset 0 2px #fff8df, inset 0 -3px #cc9e63, 0 2px #4c291f;
+  --bevel38: inset 0 2px #438371, inset 0 -3px #082723, 0 2px #351e17;
+  --corners38:
+    linear-gradient(#ffda79 0 0) 4px 4px/4px 4px no-repeat,
+    linear-gradient(#ffda79 0 0) calc(100% - 4px) 4px/4px 4px no-repeat;
+  font-family: var(--body38);
+  font-variant-numeric: tabular-nums;
+}
+.quest.ui38 :is(button, summary, select) {
+  touch-action: manipulation;
+}
+.quest.ui38 :is(button, select, input, summary):is([data-pad38], :focus-visible) {
+  outline: 3px solid #ffdf78 !important;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px #083c36 !important;
+  z-index: 6;
+}
+.quest.ui38
+  :is(
+    .q-nav,
+    .q-tools,
+    .hud341,
+    .q-turn,
+    .villageTitle345,
+    .q-stage,
+    .q-panel,
+    .inside6,
+    .saveDesk348,
+    .tailor345
+  )
+  button:not(.graph-node10, .rune29, .site341, .c-feast, .units29 button) {
+  min-height: 44px;
+  min-width: 44px;
+}
+.quest.ui38 :is(.q-panel, .q-modal, .saveDesk348, .hud341, .dock341) img:not(.backdrop3d img) {
+  object-fit: contain;
+  object-position: center;
+  vertical-align: middle;
+}
+.quest.ui38 :is(.q-title, .inside6 h2, .townName341) {
+  font-family: var(--heading);
+  line-height: 1.4;
+}
+.quest.ui38 :is(.q-title, .townName341)::before,
+.quest.ui38 :is(.q-title, .townName341)::after {
+  content: "";
+  display: block;
+  background: url(/ui38/sprig.svg) right center/contain no-repeat !important;
+  width: clamp(42px, 6vw, 82px);
+  height: 28px;
+  flex: 0 1 78px;
+  box-shadow: none;
+  transform: none;
+  border: none;
+}
+.quest.ui38 :is(.q-title, .townName341)::after {
+  transform: scaleX(-1);
+}
+.quest.ui38 .q-title {
+  gap: 8px;
+}
+.quest.ui38 .q-nav button:not(.codex-nav12, .mobile-floor),
+.quest.ui38 .inside6 button.x6 {
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  background: var(--pine38) !important;
+  border: 2px solid var(--timber38) !important;
+  border-radius: 5px !important;
+  box-shadow: var(--bevel38) !important;
+  color: var(--paper38) !important;
+}
+.quest.ui38 .q-nav button:not(.codex-nav12, .mobile-floor) :is(img, svg) {
+  margin: 0 !important;
+  transform: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain;
+}
+.quest.ui38 .q-nav button:is(.mobile-floor, .codex-nav12) {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+.quest.ui38 :is(.q-nav, .q-stage) .hud-px17 {
+  display: block;
+  flex: none;
+  margin: 0;
+}
+.quest.ui38 :is(.inside6, .q-panel) :is(p, small, summary) {
+  text-wrap: pretty;
+}
+.quest.ui38 :is(.q-modal, .saveDesk348) {
+  color-scheme: light;
+}
+.guide38,
+.quest.ui38 dialog .guide38 {
+  position: fixed !important;
+  z-index: 2000;
+  pointer-events: none;
+  box-sizing: border-box;
+  min-width: min(224px, calc(100vw - 16px));
+  max-width: min(330px, calc(100vw - 16px));
+  white-space: normal;
+  word-break: normal;
+  background: #092d2b !important;
+  border: 2px solid #e3ad55;
+  box-shadow:
+    0 3px 0 #362219,
+    0 7px 16px #021b1a70;
+  border-radius: 5px;
+  padding: 9px 13px;
+  color: #fff1ce !important;
+  line-height: 1.58;
+  font: 600 0.94rem/1.58 var(--body38);
+  text-align: left;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  margin: 0;
+}
+/* Village signposts */
+.quest.ui38.title34 button.transfer348 {
+  min-height: 44px;
+  background: transparent !important;
+  color: #ffe4a1 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.quest.ui38.town341 :is(.hud341, .dock341, .villageTitle345) button,
+.quest.ui38 .island341 button.site341 span {
+  background: var(--pine38);
+  color: var(--paper38);
+  border: 2px solid #855334;
+  box-shadow: var(--bevel38);
+  border-radius: 5px;
+}
+.quest.ui38 .island341 .site341[data-index="6"] span,
+.quest.ui38.town341 .dock341 .quick341,
+.quest.ui38 .q-panel .main-action:not(:disabled),
+.quest.ui38 .inside6 > button.main-action {
+  background: linear-gradient(#ffeb9e, var(--sun38)) !important;
+  box-shadow: var(--edge38) !important;
+  color: var(--ink38) !important;
+  border: 2px solid var(--timber38) !important;
+  border-radius: 5px !important;
+}
+.quest.ui38 .island341 button.site341 span {
+  line-height: 1.5;
+  padding: 5px 9px;
+}
+.quest.ui38 .island341 button.site341:is(:hover, [data-pad38]) span {
+  border-color: var(--sun38);
+  background: #0b352f;
+}
+.quest.ui38 .island341 button.site341[data-pad38] {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.quest.ui38 .island341 button.site341[data-pad38] span {
+  outline: 3px solid var(--sun38);
+}
+.quest.ui38 .q-panel.lobby6 .path-grid {
+  gap: 8px;
+}
+.quest.ui38 .q-panel.lobby6 .path-grid button {
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--path) 19%, var(--paper38)),
+    var(--paper38) 78%
+  ) !important;
+  border: 2px solid #875739 !important;
+  border-radius: 5px !important;
+  box-shadow: var(--edge38) !important;
+  padding: 6px 2px 7px;
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  position: relative;
+}
+.quest.ui38 .q-panel.lobby6 .path-grid button b {
+  color: var(--ink38) !important;
+  line-height: 1.42;
+  white-space: normal;
+  font-size: clamp(0.84rem, 2.35vw, 1rem);
+}
+.quest.ui38 .q-panel.lobby6 .path-grid button[aria-pressed="true"] {
+  background: radial-gradient(ellipse at 50% 25%, #296753, var(--deep38) 81%) !important;
+  border-color: var(--sun38) !important;
+  box-shadow: var(--bevel38) !important;
+}
+.quest.ui38 .q-panel.lobby6 .path-grid button[aria-pressed="true"] b {
+  color: var(--paper38) !important;
+}
+.quest.ui38 .q-panel.lobby6 .path-grid button svg {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  color: var(--sun38) !important;
+  background: var(--pine38) !important;
+  width: 16px;
+  height: 16px;
+}
+.quest.ui38 .q-panel.lobby6 .path-grid img {
+  image-rendering: pixelated;
+  margin: 0;
+  filter: drop-shadow(0 2px #44231536);
+}
+.quest.ui38 .q-panel.lobby6 :is(.mode-list, .pick32) button {
+  min-height: 48px;
+  white-space: normal;
+  border-radius: 5px !important;
+}
+.quest.ui38 .q-panel.lobby6 .q-title {
+  white-space: nowrap;
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.ui38 .q-panel.lobby6 .path-grid {
+    gap: 6px;
+  }
+}
+/* Map, loot, field guide and progression share the same interaction states. */
+.quest.ui38 .q-panel :is(.map-list, .hub27) {
+  gap: var(--gap38);
+}
+.quest.ui38 .q-panel.map .panorama30 {
+  border-radius: 5px;
+  border: 2px solid #b6854e;
+  box-shadow: 0 3px #45291c;
+  min-height: 60px;
+}
+.quest.ui38 .q-panel.map .panorama30 > span {
+  color: var(--paper38) !important;
+  background: var(--deep38);
+  border-radius: 3px;
+  padding: 4px 8px;
+  text-shadow: none;
+}
+.quest.ui38 .q-panel.map .panorama30 button {
+  background: var(--paper38) !important;
+  color: var(--ink38) !important;
+  padding: 4px 8px;
+  min-height: 44px;
+}
+.quest.ui38 .q-panel :is(button.map-card10, button.card9) {
+  --stripe: #27715c;
+  background:
+    linear-gradient(90deg, var(--stripe) 0 5px, transparent 5px),
+    linear-gradient(90deg, var(--vellum38), var(--paper38) 26%) !important;
+  border: 2px solid #805434 !important;
+  box-shadow: var(--edge38) !important;
+  border-radius: 5px !important;
+  color: var(--ink38) !important;
+  padding: 12px 12px 13px 17px !important;
+  gap: 12px;
+  align-items: center;
+}
+.quest.ui38 .q-panel .map-card10:is(.elite, .boss, .trial) {
+  --stripe: #a43e21;
+}
+.quest.ui38 .q-panel :is(.map-card10[data-underway], .card9-1) {
+  --stripe: #75439c;
+}
+.quest.ui38 .q-panel :is(.map-card10.shop, .card9-2) {
+  --stripe: #b47419;
+}
+.quest.ui38 .q-panel :is(button.map-card10, button.card9):is(:hover, :focus-visible):enabled {
+  border-color: var(--sun38) !important;
+  box-shadow:
+    var(--edge38),
+    inset 0 0 0 2px #bb8338 !important;
+}
+.quest.ui38 .q-panel :is(button.map-card10, button.card9) :is(b, small, .map-head10) {
+  color: var(--ink38) !important;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.46 !important;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.quest.ui38 .q-panel button.card9 b {
+  font: 700 1.14rem/1.42 var(--heading);
+  color: var(--stripe) !important;
+}
+.quest.ui38 .q-panel button.card9-2 b {
+  color: #754213 !important;
+}
+.quest.ui38 .q-panel button.card9:disabled {
+  opacity: 1 !important;
+  filter: grayscale(0.85);
+}
+.quest.ui38 .q-panel button.card9 > img {
+  width: clamp(44px, 12vw, 70px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.quest.ui38 .q-panel button.map-card10 .lane-pill10 {
+  color: var(--paper38) !important;
+  background: var(--pine38) !important;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.quest.ui38
+  .q-modal
+  .inside6
+  :is(.option6, .line-choice, .tiles28 button, .portraits button, .switcher button, .legacy343 button) {
+  border-radius: 5px !important;
+  min-height: 44px;
+}
+.quest.ui38
+  .q-modal
+  .inside6
+  :is(.option6, .line-choice, .tiles28 button, .portraits button, .switcher button) {
+  line-height: 1.48;
+  white-space: normal;
+}
+.quest.ui38 .inside6 :is(.explain38, .note343, .portraits .codex-drop) {
+  color: var(--muted38) !important;
+  font: 500 0.91rem/1.58 var(--body38);
+  margin: 5px 0;
+}
+.quest.ui38
+  .q-modal
+  .inside6
+  :is(
+    .option6,
+    .tiles28 button,
+    .switcher button,
+    .portraits button,
+    .tabs343 button,
+    .samples344 button,
+    .branches343 button,
+    .paths343 button
+  )[aria-pressed="true"] {
+  background: var(--pine38) !important;
+  color: var(--paper38) !important;
+  box-shadow: var(--bevel38) !important;
+  border-color: #956329 !important;
+}
+.quest.ui38
+  .q-modal
+  .inside6
+  :is(
+    .option6,
+    .tiles28 button,
+    .switcher button,
+    .portraits button,
+    .tabs343 button,
+    .samples344 button,
+    .branches343 button,
+    .paths343 button
+  )[aria-pressed="true"]
+  :is(b, small, em, span) {
+  color: var(--paper38) !important;
+}
+.quest.ui38 .q-modal .inside6 :is(.focused28, .tip343, .reward343, .specimen344) {
+  border-left: 5px solid #9b6131;
+  border-radius: 4px;
+  background: var(--paper38);
+  padding: 10px;
+}
+.quest.ui38 .q-modal .legacy343 :is(.canopy343, .kit344, .banner343) {
+  background: linear-gradient(130deg, var(--pine38), var(--deep38)) !important;
+  color: var(--paper38) !important;
+  border: 2px solid #936332;
+  border-radius: 5px;
+  box-shadow: var(--bevel38);
+  padding: 10px;
+}
+.quest.ui38 .q-modal .legacy343 :is(.banner343, .kit344) :is(b, small, span, em):not(button *) {
+  color: var(--paper38) !important;
+}
+.quest.ui38 .q-modal .legacy343 :is(.banner343 b, .kit344 .summary343 b) {
+  color: var(--sun38) !important;
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button {
+  border-radius: 5px;
+  line-height: 1.42;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  min-height: 50px;
+  flex-basis: 0;
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button:not([data-kind="active"]) {
+  background: var(--pine38);
+  color: var(--paper38) !important;
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button[data-kind="locked"] {
+  background: #273c38 !important;
+  color: #ebebd3 !important;
+  border: 1px dashed #92a197;
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button[data-kind="bought"] {
+  border-color: #a0ffb6;
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button[data-kind="active"] {
+  background: var(--sun38) !important;
+  color: var(--ink38) !important;
+  box-shadow: var(--edge38);
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button span {
+  color: inherit !important;
+  white-space: normal;
+}
+.quest.ui38 .q-modal .legacy343 .canopy343 button[aria-pressed="true"] {
+  outline: 2px solid var(--sun38);
+  outline-offset: 1px;
+}
+.quest.ui38 .legacy343 :is(.samples344, .paths343, .branches343, .canopy343, .tray344, .tabs343) {
+  gap: 6px;
+}
+.quest.ui38 .legacy343 .banner343 progress,
+.quest.ui38 .honors345 progress {
+  height: 10px;
+  accent-color: #ecb345;
+  max-width: 100%;
+}
+.quest.ui38 .legacy343 :is(.reward343, .note343, .tip343, .tabs343, .banner343, .summary343) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quest.ui38 .legacy343 .tabs343 {
+  flex-wrap: wrap;
+}
+.quest.ui38 .legacy343 .tabs343 button {
+  min-width: 70px;
+  white-space: normal;
+}
+.quest.ui38 .legacy343 .tray344 button {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .quest.ui38 .legacy343 :is(.branches343, .paths343, .samples344) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .quest.ui38 .legacy343 .branches343 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .quest.ui38 .legacy343 .canopy343 button {
+    flex-direction: column;
+    padding: 4px 2px;
+  }
+  .quest.ui38 .legacy343 .canopy343 button span {
+    font-size: 0.84rem;
+  }
+  .quest.ui38 .q-panel .map-head10 {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .quest.ui38 .q-modal .inside6 :is(.tiles28, .portraits) {
+    gap: 6px;
+  }
+  .quest.ui38 .q-modal .inside6 .tiles28 button {
+    padding-inline: 3px;
+    overflow-wrap: anywhere;
+  }
+}
+.quest.ui38 .q-title > i {
+  display: none;
+}
+.quest.ui38 .q-title::after {
+  rotate: 0deg;
+}
+.quest.ui38 .q-panel :is(.q-floor, .map-card10, .card9) button {
+  min-height: 44px;
+}
+.quest.ui38 .q-stage :is(.opponents button, .q-hero) {
+  background: var(--paper38) !important;
+  border: 2px solid var(--timber38) !important;
+  box-shadow: var(--edge38) !important;
+  border-radius: 5px !important;
+  color: var(--ink38) !important;
+}
+.quest.ui38 .q-stage .opponents button[aria-pressed="true"] {
+  border-color: #9d622f !important;
+  outline: 2px solid var(--sun38);
+  outline-offset: 0;
+}
+.quest.ui38 .q-stage .opponents button[data-edible="true"] {
+  outline-color: #bd67ff;
+  box-shadow:
+    inset 4px 0 #8429bc,
+    var(--edge38) !important;
+}
+.quest.ui38 .q-stage .opponents .foe-name17,
+.quest.ui38 .q-stage .q-hero .player-row:first-child b {
+  color: var(--ink38) !important;
+  line-height: 1.38;
+  text-shadow: none;
+}
+.quest.ui38 .q-stage .opponents .intent10 strong {
+  background: var(--timber38) !important;
+  color: #fff2cf !important;
+  padding: 1px 5px;
+  line-height: 1.35;
+}
+.quest.ui38 .q-stage .opponents .weak-tag10 {
+  color: #175046 !important;
+  background: none !important;
+}
+.quest.ui38 .q-stage .q-bar {
+  background: #301f1b !important;
+  position: relative;
+}
+.quest.ui38 .q-stage .q-bar i {
+  box-shadow: inset 0 2px #ffffff56;
+}
+.quest.ui38 .q-stage .q-hero > button {
+  height: auto;
+  min-width: 44px;
+  min-height: 44px;
+}
+.quest.ui38 .q-stage .q-hero > button img {
+  display: block;
+  margin: 0 auto;
+}
+.quest.ui38 .q-stage .q-hero .player-row > .hud-px17 {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.quest.ui38.fighting .q-stage .q-hero {
+  padding: 6px 10px 8px;
+  gap: 7px;
+  bottom: 2.6%;
+}
+.quest.ui38 .q-stage .player-row > .px-num17 {
+  font: bold 0.94rem/1.36 var(--heading);
+  color: var(--ink38) !important;
+}
+.quest.ui38 .q-stage .opponents button {
+  padding: 6px 9px 8px;
+  min-width: 0;
+}
+.quest.ui38 .q-stage .opponents button .status-chips10 {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.quest.ui38 .q-stage .opponents .chip10 {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.38;
+}
+.quest.ui38 .q-stage .opponents img.status28 {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+/* The hand has its own space. No transforms on interactive hit boxes. */
+.quest.ui38.fighting.quest-run {
+  --controls: var(--panel38, 452px);
+  --sky: calc(100dvh - var(--controls) - env(safe-area-inset-bottom, 0px));
+}
+.quest.ui38.quest-run.fighting .q-panel.battle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 66px 44px 44px calc(100px + var(--gauge38, 84px)) minmax(0, 1fr);
+  gap: var(--row38, 6px);
+  height: var(--controls);
+  min-height: 0;
+  max-height: none;
+  scale: none;
+  transform: none;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle > * {
+  min-width: 0;
+  margin: 0;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle :is(.last-log, .deck-head12, .boss-quote13) {
+  display: none;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .q-floor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 6px;
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: center;
+  padding: 4px 8px 6px;
+  border-radius: 5px;
+  background: var(--deep38);
+  color: var(--paper38);
+}
+.quest.ui38 .battle .q-floor > div:first-child {
+  display: grid;
+  grid-template-columns: 1fr;
+  text-align: left;
+  line-height: 1.3;
+  gap: 1px;
+}
+.quest.ui38 .battle .q-floor > div:first-child :is(b, span) {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--paper38) !important;
+}
+.quest.ui38 .battle .q-floor .q-track {
+  grid-column: 1/-1;
+  grid-row: 2;
+  margin: 0;
+  height: 5px;
+}
+.quest.ui38 .battle .q-floor .weather-link {
+  grid-column: 2;
+  grid-row: 1;
+  height: 46px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  gap: 2px 6px;
+  padding: 0 4px;
+  white-space: normal;
+}
+.quest.ui38 .battle .q-floor .weather-link span {
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+.quest.ui38 .battle .q-floor .weather-link:has(strong) img {
+  width: 20px;
+  height: 20px;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .q-turn {
+  height: 44px;
+  gap: 4px;
+  align-items: center;
+  color: var(--paper38);
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .q-turn button {
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  background: var(--pine38) !important;
+  box-shadow: var(--bevel38) !important;
+  border-radius: 4px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .q-turn button img {
+  margin: 0;
+  display: block;
+  object-fit: contain;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .hint9 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  height: 44px;
+  padding: 1px 9px;
+  background: var(--deep38) !important;
+  color: var(--paper38) !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .hint9 span {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.35;
+  font-size: 0.9rem;
+  color: var(--paper38) !important;
+  -webkit-line-clamp: unset;
+  text-align: left;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 {
+  display: grid;
+  min-height: 0;
+  width: 100%;
+  gap: var(--row38, 6px);
+  grid-template-rows: minmax(44px, 1fr) minmax(94px, 2.14fr) minmax(44px, 1fr);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basics9, .q-specials, .q-skills) {
+  display: grid;
+  gap: var(--row38, 6px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills {
+  grid-template-rows: repeat(2, minmax(44px, 1fr));
+  order: 0;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(button, button.card12, .empty9) {
+  min-height: 44px;
+  min-width: 0;
+  height: 100%;
+  padding: 3px 8px;
+  border-radius: 5px !important;
+  border: 0 !important;
+  box-shadow:
+    inset 0 2px #fff7de,
+    inset 0 -3px #9e754f80,
+    0 2px #321b15 !important;
+  line-height: 1.38;
+  text-shadow: none;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(button:disabled, button[data-locked]) {
+  opacity: 1;
+  filter: saturate(0.6);
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills button.card12 {
+  background: linear-gradient(90deg, var(--skill) 0 4px, var(--paper38) 4px) !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills button[data-locked] {
+  background: #dfd4bb !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button:is(.hot, .combo-hot10):enabled {
+  outline: 2px solid var(--sun38) !important;
+  outline-offset: -2px;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button[data-counter35] {
+  outline: 2px solid #087258 !important;
+  outline-offset: -3px;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button :is(b, small, strong, .long32, .short32) {
+  color: var(--ink38) !important;
+  line-height: 1.35;
+  text-shadow: none;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button .card12-top {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-title b {
+  white-space: normal;
+  overflow: visible;
+  font-size: 0.96rem;
+  line-height: 1.36;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-title .pill10 {
+  background: transparent !important;
+  color: #603615 !important;
+  border: none;
+  padding: 0;
+  line-height: 1.3;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-top .card12-num {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-end;
+  min-width: 0;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-num small.cost10 {
+  color: #123d45 !important;
+  background: none !important;
+  padding: 0;
+  border: none;
+  line-height: 1.32;
+  max-width: none;
+  overflow: visible;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-num small.cost10:is(.lock, .hp) {
+  color: #872324 !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basic-art10, .special-art10, .skill-art10) {
+  display: block;
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+  aspect-ratio: 1;
+  flex: none;
+  transform: none;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .empty9 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none !important;
+  border: 1px dashed #638a79 !important;
+  color: #d0eddc !important;
+  background: var(--deep38) !important;
+}
+/* Individual path instruments. Keep the animated assets and the lit stops of each gauge. */
+.quest.ui38.fighting .q-panel .path29 {
+  --rail: 44px;
+  --tap: 44px;
+  --h: var(--gauge38, 84px);
+  --night: var(--deep38);
+  --shine: color-mix(in srgb, var(--lit) 45%, #fff8d9);
+  --size: 0.91rem;
+  display: grid;
+  grid-template-rows: 44px var(--h) 44px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 4px 6px;
+  gap: 2px;
+  border: none !important;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, var(--lit), var(--pair)) top/100% 2px no-repeat,
+    radial-gradient(ellipse at 15% 45%, color-mix(in srgb, var(--lit) 16%, transparent), transparent 60%),
+    linear-gradient(105deg, var(--ink29), var(--deep38));
+  box-shadow:
+    inset 0 0 0 1px #ffe5a140,
+    0 2px #331e16;
+}
+.quest.ui38.fighting .q-panel .path29 .rail29 {
+  padding: 0;
+  gap: 4px;
+  align-items: center;
+  border-bottom: none;
+}
+.quest.ui38.fighting .q-panel .path29 .rail29 button,
+.quest.ui38.fighting .q-panel .path29 .commands29 button {
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 1px 5px;
+  gap: 3px;
+  border-radius: 4px;
+  white-space: normal;
+  line-height: 1.32;
+}
+.quest.ui38.fighting .q-panel .path29 .commands29 button {
+  background: color-mix(in srgb, var(--lit) 12%, #081c21);
+  box-shadow: inset 0 -3px var(--lit);
+  color: var(--paper38) !important;
+}
+.quest.ui38.fighting .q-panel .path29 .commands29 button small,
+.quest.ui38.fighting .q-panel .path29 .duo29 strong {
+  color: var(--sun38) !important;
+}
+.quest.ui38.fighting .q-panel .path29 .commands29 button:disabled {
+  opacity: 1;
+  color: #c8d2cc !important;
+  box-shadow: inset 0 -2px #627074;
+  background: #102926;
+}
+.quest.ui38.fighting .q-panel .path29 .commands29 button[data-best="true"]:enabled {
+  background: var(--sun38) !important;
+  color: var(--ink38) !important;
+  box-shadow: var(--edge38);
+}
+.quest.ui38.fighting .q-panel .path29 .commands29 button[data-best="true"]:enabled small {
+  color: var(--ink38) !important;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 {
+  min-width: 0;
+  gap: 6px;
+  min-height: 0;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .reading29 {
+  min-width: 0;
+  max-width: 100%;
+  gap: 2px;
+  padding: 0;
+  align-content: center;
+}
+/* Only the compact HUD uses two fixed rows. The dialog is outside .q-panel. */
+.quest.ui38.fighting .q-panel .path29 .board29 .recipe29 {
+  grid-template-rows: 44px 44px;
+  gap: 2px;
+  padding: 0;
+  min-width: 0;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .elements29 {
+  gap: 2px;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 :is(.elements29, .mixture29, .genes29, .garden29) button {
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .vista29 {
+  max-height: var(--h);
+  min-height: 44px;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .scene29 {
+  max-height: var(--h);
+  object-fit: contain;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .row29 {
+  font-weight: 700;
+  color: var(--paper38);
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .reading29 > small {
+  font-size: 0.83rem;
+  line-height: 1.34;
+  color: #c6e8d9 !important;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 :is(.units29, .garden29, .genes29) {
+  gap: 4px;
+  min-width: 0;
+}
+.quest.ui38.fighting .q-panel .path29 .board29 .units29 button {
+  min-width: 0;
+  min-height: 0;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="0"] .track29 {
+  height: 12px;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="1"] .floe29 {
+  height: 28px;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="3"] .elements29 button {
+  background: #243522;
+  box-shadow: inset 0 2px #537645, inset 0 -3px #9bd071;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="4"] .track29 {
+  gap: 3px;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="10"] .elements29 button {
+  background: #2f2045;
+  box-shadow: inset 0 2px #745398, inset 0 -3px #d1a6fa;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="5"] .parry29 strong {
+  border-bottom: 2px solid var(--lit);
+}
+.quest.ui38.fighting .q-panel .path29[data-path="7"] .garden29 button[data-ripe="true"] {
+  background: #41532b;
+  outline: 2px solid var(--sun38);
+  outline-offset: -2px;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="8"] .units29 button[data-front="true"] {
+  box-shadow: inset 0 -3px var(--sun38);
+}
+.quest.ui38.fighting .q-panel .path29[data-path="9"] .mirrors29 i[data-lit="true"] {
+  box-shadow: inset 0 0 0 2px #e3c8ff;
+}
+.quest.ui38.fighting .q-panel .path29[data-path="11"] .genes29 button[data-active="true"] {
+  outline: 2px solid #ffdb8b;
+  outline-offset: -2px;
+}
+.quest.ui38[data-simple="true"] .q-stage .pressure35 em,
+.quest.ui38[data-simple="true"]
+  .battle
+  :is(.key10, .combo-label35, .card12-tags, .reading29 > small, .asc-pill13),
+.quest.ui38[data-simple="true"] .q-stage .intent-tip10,
+.quest.ui38[data-simple="true"] .map .hunt-preview .codex-drop {
+  display: none !important;
+}
+@media (min-width: 901px) and (aspect-ratio>101/100) {
+  .quest.ui38.quest-run.fighting {
+    padding: 66px 0 14px;
+    height: 100dvh;
+    min-height: 0;
+  }
+  .quest.ui38.quest-run.fighting .q-nav {
+    top: 10px;
+    --hud: 44px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle {
+    width: clamp(400px, 42vw, 642px);
+    margin-left: 76%;
+    --controls: var(--panel38, min(824px, calc(100dvh - 80px)));
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents {
+    top: 11%;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero {
+    width: min(78%, 530px);
+    bottom: 5%;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-tags .eff {
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 0.84rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 button .card12-num small {
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.ui38.quest-run.fighting,
+  .quest.ui38.quest-run.fighting:has(.q-skills > .empty9:nth-child(3)) {
+    --controls: var(--panel38, 444px);
+    --sky: calc(100dvh - var(--controls) - env(safe-area-inset-bottom, 0px));
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle {
+    grid-template-rows: 44px 44px calc(100px + var(--gauge38, 72px)) minmax(0, 1fr);
+    width: min(96vw, 630px);
+    margin: 0;
+    translate: none;
+    gap: 4px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .q-floor {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .q-turn {
+    padding: 0;
+    justify-content: space-between;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .q-turn button {
+    padding: 0 3px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .hint9 span {
+    font: 600 0.84rem/1.35 var(--body38);
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12,
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12:has(.empty9:nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(92px, 2fr) minmax(48px, 1.12fr);
+    gap: 4px;
+    padding-bottom: 3px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills,
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills:has(.empty9:nth-child(3)) {
+    grid-area: 1/1/2/3;
+    grid-template-rows: repeat(2, minmax(44px, 1fr));
+    gap: 4px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basics9, .q-specials) {
+    grid-row: 2;
+    gap: 4px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(button, button.card12) {
+    padding: 2px 5px 3px 7px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basics9, .q-specials) button {
+    padding: 1px 2px 3px;
+    gap: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: visible;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basics9, .q-specials) button :is(small, b) {
+    font-size: 0.84rem;
+    line-height: 1.35;
+    white-space: normal;
+    overflow: visible;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 button .card12-top {
+    grid-template-columns: clamp(24px, 6.3vw, 36px) minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 button.card12 .skill-art10 {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-title b {
+    font-size: clamp(0.83rem, 3.6vw, 0.95rem);
+    line-height: 1.34;
+    overflow-wrap: anywhere;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-top .card12-num strong {
+    font-size: 0.95rem;
+    line-height: 1.24;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-top .card12-num .cost10 {
+    display: flex;
+    align-items: center;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    gap: 2px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-top .card12-num .cost10 img {
+    height: 15px;
+    width: 15px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.basic-art10, .special-art10) {
+    width: 20px;
+    height: 20px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero {
+    width: min(94%, 545px);
+    bottom: 5px;
+    padding: 3px 6px 5px;
+    gap: 5px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .player > div {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2px 7px;
+    align-items: center;
+    min-width: 0;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .player-row:first-child {
+    grid-column: 1/-1;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .player-row {
+    min-width: 0;
+    gap: 3px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .player-row > .px-num17 {
+    font-size: 0.83rem;
+    min-width: 0;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .player-row > .hud-px17 {
+    width: 15px;
+    height: 15px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero > button {
+    padding: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero > button b {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents {
+    top: calc(max(6px, env(safe-area-inset-top)) + 49px);
+    width: min(94vw, 580px);
+    gap: 5px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents button {
+    padding: 3px 6px 5px;
+    min-width: 0;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents button .foe-name17 {
+    font-size: 0.85rem;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents button .foe-name17 img {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-inline-end: 2px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents button:not(:only-child) .weak-tag10 {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents .status-chips10 .chip10:nth-child(n + 4) {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .opponents .status-chips10:has(:nth-child(4))::after {
+    content: "+";
+    color: var(--ink38);
+    font-size: 0.86rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 {
+    --size: 0.85rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 {
+    padding: 0;
+    gap: 4px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .commands29 button {
+    padding: 1px 2px;
+    gap: 2px;
+    font-size: 0.83rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .reading29 > small {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .reading29 .row29 {
+    font-size: 0.85rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .reading29 .row29 strong {
+    font-size: 0.89rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .ticks29 span {
+    font-size: 0.82rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .mixTip29 {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    white-space: normal;
+  }
+}
+@media (max-width: 520px) {
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 {
+    grid-template-columns: 25% minmax(0, 1fr);
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29[data-path="10"] .board29 {
+    grid-template-columns: clamp(44px, calc(100% - 280px), 90px) minmax(0, 1fr);
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 :is(.rail29, .commands29) button {
+    line-height: 1.29;
+    padding-inline: 3px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .commands29[data-count="5"] button {
+    display: grid;
+    place-items: center;
+    gap: 0;
+    padding: 0;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .commands29[data-count="5"] button img {
+    width: 17px;
+    height: 17px;
+  }
+  .quest.ui38.quest-run.fighting
+    .path29:is([data-path="6"], [data-path="2"], [data-path="9"])
+    .commands29
+    button
+    img {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .elements29 button {
+    min-width: 44px;
+    flex: 1;
+    padding: 0;
+    gap: 1px;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .mixture29 strong {
+    font-size: 0.83rem;
+    white-space: normal;
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29 .board29 .parry29 {
+    font-size: 0.82rem;
+    gap: 2px;
+  }
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .player > img,
+  .quest.ui38.quest-run.fighting .q-stage .q-hero .hero-chips10 em:nth-child(n + 3) {
+    display: none;
+  }
+  .quest.ui38.quest-run.fighting .q-nav .q-tools {
+    gap: 4px;
+  }
+  .quest.ui38.quest-run.fighting .q-nav .q-tools > span {
+    padding-inline: 3px;
+    gap: 2px;
+    font-size: 0.85rem;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .q-turn .combo-label35,
+  .quest.ui38.quest-run.fighting .q-panel.battle .q-turn .guide-button em {
+    display: none !important;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .q-turn > span {
+    gap: 4px;
+  }
+}
+@media (max-height: 900px) and (max-width: 900px) {
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 :is(.special-art10, .basic-art10) {
+    display: none;
+  }
+}
+@media (max-width: 349px) {
+  .quest.ui38.quest-run.fighting .q-panel .path29[data-path="10"] .board29 {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .quest.ui38.quest-run.fighting .q-panel .path29[data-path="10"] .vista29 {
+    visibility: hidden;
+  }
+  .quest.ui38.quest-run.fighting .q-nav .q-tools > span.points {
+    display: none;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) and (max-width: 900px) {
+  .quest.ui38.quest-run.fighting .q-panel.battle {
+    display: flex;
+    overflow-y: auto;
+    height: calc(100dvh - 64px);
+    margin-top: 60px;
+    justify-content: flex-start;
+  }
+  .quest.ui38.quest-run.fighting .q-panel.battle .deck12 {
+    flex: none;
+    min-height: 168px;
+  }
+}
+
+.quest.ui38.fighting .q-panel.battle .deck12 .cost10.lock .long32 {
+  display: none;
+}
+.quest.ui38.fighting .q-panel.battle .deck12 .cost10.lock .short32 {
+  display: inline;
+}
+.quest.ui38 .q-modal .inside6 .legacy343 .kit344 .summary343 > span,
+.quest.ui38 .q-modal .inside6 .legacy343 .kit344 > small {
+  color: var(--paper38) !important;
+}
+.quest.ui38.fighting .q-stage .opponents .boss-mech13 {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  white-space: normal;
+  text-overflow: clip;
+  overflow: visible;
+}
+.quest.ui38.fighting .q-panel .path29 .duo29:disabled {
+  opacity: 1;
+  color: #d9e6e1 !important;
+}
+.quest.ui38.fighting .q-panel .path29 .duo29:enabled strong {
+  color: var(--ink38) !important;
+}
+.quest.ui38.fighting .q-panel.battle .path29 .rail29 .expand29 {
+  max-width: 42%;
+  white-space: normal;
+}
+.quest.ui38.fighting .q-panel.battle .path29 .rail29 .field29 {
+  flex-shrink: 1;
+}
+.quest.ui38.fighting .q-panel.battle .q-turn button:focus-visible {
+  outline-offset: -3px;
+}
+.quest.ui38.fighting .q-panel.battle .deck12 button:is(:focus-visible, [data-pad38]) {
+  outline: 3px solid #085241 !important;
+  outline-offset: -4px;
+}
+.quest.ui38 .q-nav button:is(:focus-visible, [data-pad38]) {
+  outline: 3px solid var(--sun38) !important;
+  outline-offset: -3px;
+}
+@media (max-width: 520px) {
+  .quest.ui38.fighting .q-panel.battle .q-turn > span i {
+    width: 8px;
+    height: 8px;
+  }
+  .quest.ui38.fighting .q-panel.battle .q-turn .speed32 {
+    font-size: 0.84rem;
+  }
+  .quest.ui38.fighting .q-panel.battle .path29 .rail29:has(.field29) .duo29 img {
+    display: none;
+  }
+  .quest.ui38.fighting .q-panel.battle .path29 .rail29:has(.field29) .duo29 {
+    min-width: 54px;
+  }
+  .quest.ui38.fighting .q-panel.battle .path29 .rail29:has(.field29) button {
+    font-size: 0.82rem;
+  }
+  .quest.ui38.fighting .q-panel.battle .path29 .genes29 button {
+    height: 34px;
+  }
+  .quest.ui38.fighting .q-panel.battle .path29 .garden29 button {
+    height: 44px;
+  }
+  .quest.ui38.fighting .q-panel.battle .path29 .reading29 .ticks29 {
+    gap: 2px;
+  }
+}
+
+/* Five independent monitor controls, also usable on narrow touch screens. */
+.quest.ui38 .inside6[data-view="options"] .mix33 > div {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 8px;
+  border-top: 1px solid #dec597;
+  padding-top: 4px;
+}
+.quest.ui38 .inside6[data-view="options"] .mix33 :is(input, button) {
+  min-height: 44px;
+}
+.quest.ui38 .inside6[data-view="options"] .mix33 button.listen39 {
+  color: var(--paper38) !important;
+  background: var(--pine38) !important;
+  border: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  min-width: 52px;
+}
+.quest.ui38 .inside6[data-view="options"] .mix33 .now39 {
+  color: var(--pine38) !important;
+  font-weight: 700;
+  line-height: 1.6;
+  padding-block: 6px;
+}
+
+/* Desktop: only path customisation and extended mode controls scroll. */
+.setupScroll40,
+.startDock40,
+.modeDetails40 {
+  display: contents;
+}
+@media (min-width: 901px) and (aspect-ratio > 101/100) {
+  .quest.ui38.quest-home .q-panel.lobby6 {
+    height: calc(100dvh - var(--hud) - 10dvh);
+    min-height: 0;
+    overflow: hidden;
+    gap: 6px;
+  }
+  .setupScroll40,
+  .startDock40,
+  .modeDetails40 {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+  }
+  .setupScroll40,
+  .modeDetails40 {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 3px 5px 6px;
+  }
+  .setupScroll40 {
+    flex: 1 1 auto;
+  }
+  .setupScroll40 > *,
+  .modeDetails40 > * {
+    flex-shrink: 0;
+  }
+  .quest.ui38 .lobby6 .startDock40 {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    padding: 5px 5px 4px;
+    border-top: 1px solid #eec37e77;
+    background: #122a29;
+    border-radius: 6px;
+  }
+  .modeDetails40 {
+    max-height: clamp(62px, 12dvh, 142px);
+  }
+  .quest.ui38 .startDock40 .mode-list button:nth-child(7) {
+    grid-column: span 2;
+  }
+  .quest.ui38 .startDock40 .mode-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .quest.ui38 .q-panel.lobby6 .mode-list button {
+    min-width: 0;
+    padding-inline: 2px;
+    gap: 3px;
+  }
+  .quest.ui38 .startDock40 .mode-copy {
+    margin: 0;
+  }
+  .quest.ui38 .startDock40 .main-action {
+    min-height: 48px;
+    width: 100%;
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.quest-home .lobby6 .startDock40 > .main-action {
+    position: sticky;
+    z-index: 2;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* First Adventure shares the existing parchment and forest palette. */
+.quest.ui38 .villageTools348 button.intro40 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #372314 !important;
+  background: #ffe096 !important;
+  border: 2px solid #a66d3b;
+  border-radius: 5px;
+  text-shadow: none;
+}
+.intro40 svg {
+  width: 18px;
+}
+.quest.ui38 .lesson40 {
+  display: grid;
+  gap: 9px;
+  text-align: left;
+}
+.quest.ui38 .q-modal .lesson40 :is(p, small, h2, b) {
+  margin: 0;
+  color: #402819;
+  text-shadow: none;
+  line-height: 1.55;
+}
+.quest.ui38 .lesson40 .line-choice {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  min-height: 50px;
+  padding: 6px 10px;
+}
+.quest.ui38 .lesson40 [data-best="true"] {
+  outline: 3px solid #167166;
+  outline-offset: -2px;
+}
+.quest.ui38 .lesson40 .lessonStage40 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  text-align: center;
+  border-radius: 6px;
+  padding: 12px 4px;
+  background: radial-gradient(ellipse at bottom, #23715d, #092833 90%);
+  border-bottom: 3px solid #c48644;
+}
+.quest.ui38 .q-modal .lessonStage40 b {
+  color: #fff4cb !important;
+  font-size: 0.91rem;
+  display: block;
+}
+.lessonStage40 img {
+  display: block;
+  height: clamp(50px, 10dvh, 84px);
+  margin: 4px auto;
+}
+.lessonBar40 {
+  height: 10px;
+  background: #12242e;
+  width: 84%;
+  position: relative;
+  margin: 4px auto;
+}
+.lessonBar40 i {
+  display: block;
+  height: 100%;
+  background: #ff8d65;
+}
+.lessonBar40 em {
+  position: absolute;
+  width: 4px;
+  top: -3px;
+  bottom: -3px;
+  background: #dc94ff;
+  box-shadow: 0 0 0 1px #6b2794;
+}
+.guideGrid40,
+.training40 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.quest.ui38 .q-modal .guideGrid40 button {
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 3px 0;
+  background: #fff7df;
+  color: #452713;
+  border: 1px solid #c29261;
+  border-radius: 4px;
+}
+.quest.ui38 .q-modal .guideGrid40 button[aria-pressed="true"] {
+  background: #114d43;
+  color: white;
+}
+.guideGrid40 img {
+  display: block;
+  height: 34px;
+  margin: auto;
+}
+.guideBuild40 {
+  padding: 10px;
+  border-left: 4px solid #bb7330;
+  background: #fff7e0;
+}
+.guideBuild40 img {
+  width: 36px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.training40 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+.quest.ui38 .q-modal .training40 select {
+  display: block;
+  width: 100%;
+  margin: 3px 0 0;
+  min-height: 44px;
+  color: #342017;
+  background-color: #fff7df;
+  font: inherit;
+  padding: 4px;
+}
+.quest.ui38 .q-panel :is(.recap40, .backup40, .coach40) {
+  background: #123d38;
+  color: #fff7da;
+  padding: 9px 12px;
+  border-left: 4px solid #f6c371;
+  text-align: left;
+  line-height: 1.5;
+  margin: 0;
+  text-shadow: none;
+  font-size: 0.94rem;
+}
+.quest.ui38 .recap40 :is(b, p) {
+  color: #fff7da;
+}
+.quest.ui38 .backup40 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+.backup40 span {
+  grid-column: 1/-1;
+}
+@media (max-width: 600px) {
+  .quest.town341 .villageTools348 small {
+    display: none;
+  }
+  .guideGrid40 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,156 @@
+/* V35 · keep enemy feedback legible on parchment and inside skill previews */
+.quest .opponents button .pressure35,
+.quest .q-modal .pressure35 {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  color: #184b45 !important;
+  font: bold 0.82rem/1.3 var(--heading);
+  white-space: nowrap;
+  padding: 0 !important;
+  margin: 1px 0;
+  background: none !important;
+  text-shadow: none !important;
+}
+.quest .pressure35 em {
+  color: inherit !important;
+  font: inherit !important;
+  background: none !important;
+  padding: 0 !important;
+}
+.quest .pressure35 .track35 {
+  position: relative;
+  flex: 1;
+  min-width: 10px;
+  height: 6px;
+  padding: 0 !important;
+  background: #513c32 !important;
+  border: 1px solid #533828;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.quest .pressure35 .track35 i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #ffd361;
+}
+.quest .pressure35 .track35 i + i {
+  background: #50dbbd;
+}
+.quest .pressure35[data-ready="true"] em {
+  color: #932911 !important;
+}
+.quest .q-modal .pressure35 {
+  background: #fff0ce !important;
+  padding: 2px 6px !important;
+}
+.quest.fighting .q-panel .deck12 button[data-counter35] {
+  outline: 2px solid #00875c !important;
+  outline-offset: -3px;
+  box-shadow:
+    inset 0 -4px #0b7655,
+    inset 0 0 0 5px #b1f5c5 !important;
+}
+.quest.fighting .q-panel .q-turn button.field-button35 {
+  display: grid;
+  place-items: center;
+  padding: 1px;
+  flex: none;
+  width: 32px;
+}
+.quest .field-button35 img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.quest .field-button35[data-ready="true"] {
+  outline: 2px solid #8cf9c6;
+  outline-offset: -2px;
+}
+.quest .q-modal .field35,
+.quest .q-modal .read35,
+.quest .q-modal .break-tip35 {
+  padding: 9px 12px;
+  margin: 7px 0;
+  border-radius: 6px;
+  background: #fff5de;
+  border-left: 4px solid #287666;
+  color: #36271f !important;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.quest .q-modal .field35 {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 4px 10px;
+}
+.quest .field35 img {
+  width: 36px;
+  image-rendering: pixelated;
+}
+.quest .q-modal .field35 :is(button, small) {
+  grid-column: 1/-1;
+}
+.quest .q-modal :is(.field35, .read35) :is(p, small, summary, b) {
+  color: #422f24 !important;
+  margin: 2px 0;
+  line-height: 1.5;
+}
+.quest .q-modal .field35 button:enabled {
+  background: #135646 !important;
+  color: #fff4d5 !important;
+}
+.quest .read35 summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+@media (min-width: 600px) {
+  .quest .q-modal .field35 {
+    grid-template-columns: 36px 1fr auto;
+  }
+  .quest .q-modal .field35 button {
+    grid-column: auto;
+  }
+}
+@media (max-width: 390px) {
+  .quest.fighting .q-panel .q-turn {
+    gap: 2px;
+  }
+  .quest .q-turn .guide-button em {
+    display: none;
+  }
+  .quest .opponents button .pressure35 {
+    gap: 3px;
+  }
+}
+
+.quest .q-turn .combo-label35 {
+  font-style: normal;
+}
+@media (max-width: 480px) {
+  .quest.fighting .q-panel .q-turn .combo-label35,
+  .quest.fighting .q-panel .q-turn .guide-button em {
+    display: none !important;
+  }
+  .quest.fighting .q-panel .q-turn span {
+    gap: 4px;
+  }
+  .quest.fighting .q-panel .q-turn span i {
+    width: 8px;
+  }
+  .quest.fighting .q-panel .q-turn b {
+    font-size: 0.84rem !important;
+  }
+  .quest.fighting .q-panel .q-turn .asc-pill13 {
+    display: block;
+    margin-left: 0;
+    line-height: 1.1;
+  }
+  .quest.fighting .q-panel .q-turn b:has(.asc-pill13) {
+    line-height: 1.1;
+  }
+}

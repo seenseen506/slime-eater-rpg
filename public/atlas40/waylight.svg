@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44" shape-rendering="crispEdges">
+<title>โคมแสงสไลม์</title>
+<g fill="#152435">
+<path d="M16 2h8v2h3v6h-3V6h-8v4h-3V4h3zM12 9h16v3h3v3h3v4h-3v14h2v4h-5v3h-6v3h-4v-3h-6v-3H7v-4h2V19H6v-4h3v-3h3z"/>
+</g>
+<path fill="#b66138" d="M14 10h12v3h4v3h2v2H8v-2h2v-3h4zm-3 10h18v14h2v2h-5v2H14v-2H9v-2h2z"/>
+<path fill="#ffd16c" d="M17 3h6v2h-6zM14 6h2v3h-2zm10 4h2v3h-2zm-9 1h8v2h-8zm-4 3h18v2H11zm0 6h2v12h-2zm16 0h2v12h-2zm-15 14h16v2H12zm7 4h2v3h-2z"/>
+<path fill="#804034" d="M14 19h12v14H14z"/>
+<path fill="#ff882c" d="M15 20h10v12H15z"/>
+<path fill="#ffe783" d="M16 31v-6h2v-3h1v-2h2v2h2v3h2v6z"/>
+<path fill="#fffbd6" d="M17 30v-4h1v-1h4v1h1v4zm-5-16h5v2h-5zm4-3h4v1h-4z"/>
+<path fill="#1c4951" d="M18 26h1v2h-1zm3 0h1v2h-1z"/>
+<path fill="#8cf4bc" d="M2 8h2v2h2v2H4v2H2v-2H0v-2h2zM34 25h2v3h3v2h-3v3h-2v-3h-2v-2h2z"/>
+<path fill="#ffe696" d="M34 5h2v3h3v2h-3v3h-2v-3h-3V8h3zM3 28h2v2H3z"/>
+</svg>

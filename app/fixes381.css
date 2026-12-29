@@ -1,0 +1,242 @@
+/* V38.1. Keep text and background together when overriding the earlier pixel theme. */
+.quest.ui38.quest-run .q-nav .q-tools > span:is(.gold6, .points),
+.quest.ui38.quest-run .q-panel.map .map-bar10.panorama30 .map-bar-btns10 button,
+.quest.ui38 .q-modal .inside6 .legacy343 > .tabs343:first-of-type button[aria-pressed="false"] {
+  color: var(--ink38) !important;
+  background: var(--paper38) !important;
+  border-image: none !important;
+  border: 2px solid var(--timber38);
+  box-shadow: var(--edge38) !important;
+  text-shadow: none !important;
+}
+.quest.ui38.quest-run .q-panel.map .map-bar10.panorama30 .map-bar-btns10 button svg {
+  color: currentColor !important;
+}
+.quest.ui38 .q-modal .inside6 .legacy343 > .tabs343:first-of-type button[aria-pressed="true"] {
+  color: var(--paper38) !important;
+  background: var(--pine38) !important;
+  border-image: none !important;
+  border: 2px solid var(--deep38);
+  box-shadow: var(--bevel38) !important;
+  text-shadow: none !important;
+}
+.quest.ui38 .q-modal .inside6 :is(.guide-link28, .head28) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  padding-inline-end: 56px !important;
+  gap: 4px 8px;
+  min-height: 44px;
+}
+.quest.ui38 .q-modal .inside6 :is(.guide-link28, .head28) h2 {
+  padding-inline-end: 0 !important;
+  margin: 0;
+}
+.quest.ui38 select,
+.quest.ui38 select option,
+.quest.ui38 .q-modal .inside6 :is(select.trainee341, select.trainee341 option) {
+  font-family: "Noto Sans Thai", "Kanit", sans-serif !important;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.quest.ui38 .q-modal .inside6[data-view="options"] button.option6[aria-pressed] {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  text-align: start;
+  color: var(--ink38) !important;
+  background: var(--paper38) !important;
+  text-shadow: none !important;
+  box-shadow: var(--edge38) !important;
+}
+.quest.ui38 .q-modal .inside6[data-view="options"] button.option6[aria-pressed] > span {
+  flex: none;
+  min-width: 3.6rem;
+  padding: 3px 12px;
+  border: 1px solid var(--muted38);
+  border-radius: 999px !important;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: none !important;
+  background: var(--vellum38) !important;
+  color: var(--ink38) !important;
+}
+.quest.ui38 .q-modal .inside6[data-view="options"] button.option6[aria-pressed="true"] > span {
+  background: var(--pine38) !important;
+  color: var(--paper38) !important;
+  border-color: var(--deep38);
+}
+
+/* Inline art has its own box, independent of general button glyph rules. */
+.quest.ui38 :is(.legacy343 .path343, .swatches345) .art381,
+.quest.ui38 .legacy343 .canopy343 .learned381 svg {
+  display: block !important;
+  flex: none;
+  visibility: visible;
+  opacity: 1;
+  width: var(--art-size, 18px) !important;
+  height: var(--art-size, 18px) !important;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: 0;
+  overflow: visible;
+}
+.quest.ui38 .paths343 {
+  --art-size: clamp(28px, 8vw, 36px);
+}
+.quest.ui38 .banner343 {
+  --art-size: clamp(44px, 12vw, 58px);
+}
+.quest.ui38 :is(.reward343, .swatches345) {
+  --art-size: clamp(36px, 9vw, 48px);
+}
+.quest.ui38 .swatches345 .art381 {
+  margin-inline: auto;
+}
+.quest.ui38 .legacy343 .canopy343 i.learned381 {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: transparent !important;
+  top: 2px;
+  right: 2px;
+  pointer-events: none;
+}
+.quest.ui38 .stars381 {
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+}
+.quest.ui38 .q-panel.map .nav16.hub27 .runMastery381 {
+  display: block;
+  line-height: 1.35;
+  text-wrap: balance;
+  min-width: 0;
+  white-space: normal;
+}
+.quest.ui38 .runMastery381 > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.quest.ui38.studio345 .mirror345 .theatre .loading348 {
+  top: max(8px, env(safe-area-inset-top));
+  bottom: auto;
+}
+.quest.ui38.studio345 .mirror345:has(.theatre:not(.online)) .name345:not(:has(img)) {
+  display: none;
+}
+
+/* Give both Thai marks and numeric glyphs an uninterrupted line box. */
+.quest.ui38 .theatre .scene37.evolve {
+  padding-block: 0.5rem;
+}
+.quest.ui38 .theatre .scene37.evolve small {
+  line-height: 1.65;
+  padding-block: 3px;
+  margin-top: 0.2rem;
+  overflow: visible;
+}
+@media (max-width: 920px), (orientation: portrait) {
+  .quest.ui38 .theatre .scene37.evolve {
+    top: 65%;
+  }
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .q-skills button.card12::after {
+  content: none !important;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 .card12-top .card12-num {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  flex: none;
+}
+.quest.ui38.quest-run.fighting .q-panel.battle .deck12 button.card12 .card12-top .card12-num strong {
+  display: block;
+  font:
+    700 clamp(0.94rem, 1.2vw, 1.1rem) / 1.24 "Chakra Petch",
+    "Noto Sans Thai",
+    sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink38) !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  padding: 1px 0 0;
+  margin: 0;
+  overflow: visible;
+  height: auto;
+  white-space: nowrap;
+}
+
+/* Size the island against the space left by the real header, shortcuts and dock. */
+.quest.ui38.town341[data-path] {
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  gap: clamp(4px, 1dvh, 10px);
+  padding-block: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-bottom));
+}
+.quest.ui38.town341 > :is(.hud341, .villageTitle345, .villageTools348, .dock341) {
+  flex: none;
+}
+.quest.ui38.town341 .villageTitle345 .townName341 {
+  white-space: nowrap;
+  max-width: none;
+}
+.quest.ui38.town341 .islandFit381 {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  flex: 0 1 auto;
+  width: 100%;
+  height: min(58.75vw, 912.5px);
+  min-height: 0;
+  min-width: 0;
+}
+.quest.ui38.town341 .islandFit381[data-tall="true"] {
+  height: min(122.5vw, 937.5px);
+}
+.quest.ui38.town341 .islandFit381 .island341 {
+  width: min(94cqw, 160cqh, 1460px);
+  grid-area: auto;
+}
+.quest.ui38.town341 .islandFit381 .island341[data-tall="true"] {
+  width: min(98cqw, 80cqh, 750px);
+}
+@media (max-width: 480px) {
+  .quest.ui38.town341 .villageTitle345 {
+    gap: 6px;
+  }
+  .quest.ui38.town341 .villageTitle345 .townName341 {
+    font-size: clamp(1rem, 4.6vw, 1.2rem);
+    gap: 0;
+  }
+  .quest.ui38.town341 .villageTitle345 .townName341::before,
+  .quest.ui38.town341 .villageTitle345 .townName341::after {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 21/20) and (max-height: 565px) {
+  .quest.ui38.town341[data-path] {
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) clamp(196px, 32vw, 255px);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .quest.ui38.town341 .islandFit381[data-tall] {
+    grid-area: 1/1/-1/2;
+    height: 100%;
+  }
+  .quest.ui38.town341 .islandFit381 .island341 {
+    width: min(100cqw, 160cqh);
+  }
+  .quest.ui38.town341 .dock341 {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+}

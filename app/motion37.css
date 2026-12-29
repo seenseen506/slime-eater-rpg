@@ -1,0 +1,69 @@
+/* Keep combat controls and targeting live throughout each entrance. */
+.scene37 {
+  position: absolute;
+  top: 58%;
+  left: 31%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: min(52%, 23rem);
+  padding: 0.3rem 1.4rem;
+  color: #fffbea;
+  background: linear-gradient(90deg, transparent, #102533f7 13% 87%, transparent);
+  pointer-events: none;
+  line-height: 1.36;
+  text-shadow: 0 2px #101424;
+  text-align: center;
+  animation: enter37 ease-out both;
+}
+.scene37::before,
+.scene37::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #deb676 28%, #fff0ad, #deb676 72%, transparent);
+}
+.scene37 small {
+  display: block;
+  color: #ffdb85;
+  font-size: 0.82rem;
+  margin-top: 0.16rem;
+}
+.scene37 b {
+  display: block;
+  font-size: clamp(0.96rem, 1.7vw, 1.3rem);
+  margin-bottom: 0.2rem;
+}
+.scene37:is(.phase, .arrival, .defeat) small {
+  color: #ffb591;
+}
+.scene37.evolve small {
+  color: #80ffde;
+}
+@keyframes enter37 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -38%);
+  }
+  17%,
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -68%);
+  }
+}
+@media (max-width: 920px), (orientation: portrait) {
+  .scene37 {
+    left: 50%;
+    top: 78%;
+    max-width: 94%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene37 {
+    display: none;
+  }
+}

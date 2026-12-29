@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2996ba"/><stop offset=".42" stop-color="#89e3e6"/><stop offset=".7" stop-color="#ffedb8"/><stop offset="1" stop-color="#77bac6"/></linearGradient>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#d6f9ee"/><stop offset="1" stop-color="#80cbd7"/></linearGradient>
+  <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#2e7f9e" stop-opacity="0"/><stop offset="1" stop-color="#0e424e"/></linearGradient>
+  <path id="cloud" d="M0 52h20V38h30V24h22V12h30V0h42v8h21v15h36v10h24v15h32v10h-49v8H58v-6H0z"/>
+  <g id="ridge"><path fill="#58a8b1" d="M0 315l102-68 53 49 92-78 66 128 24-20 64 67 66-85 95 136 75-52 121 75 187-27 101-127 70 48 73-89 89 50 98-106 64 52v470H0z"/><path fill="#338899" d="M0 315l102-68-51 135 196-164-34 165 124-57-27 96 157-114-9 154 179-70-31 119 440-198-23 99 166-140-2 100 185-156-24 92 88-40v400H0z"/></g>
+  <g id="isle"><path fill="#377587" d="M-65 0h130L44 48 26 46 0 93l-28-25-16-6z"/><path fill="#335e78" d="M16 4h49L44 48 26 46 0 93z"/><path fill="#5db378" d="M-68-5l29-13h67L68-3l-20 15h-93z"/><path fill="#96d884" d="M-62-5l26-15h57L64-6 2 3z"/><path fill="#287b70" d="M-40-13l20-49 20 49zm34-4L14-87l22 70z"/><path fill="#44a976" d="M-40-13l20-49-4 51zm34-4L14-87 9-21z"/><path fill="#d0fcfc" d="M-18 8h10l-2 89-8 16z"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+ <g fill="#fff9db" opacity=".62"><use href="#cloud" transform="translate(48 119) scale(1.15)"/><use href="#cloud" transform="translate(1120 86) scale(1.5)"/><use href="#cloud" transform="translate(881 118) scale(.62)"/><use href="#cloud" transform="translate(367 211) scale(.52)"/></g>
+ <g opacity=".49"><use href="#ridge"/><use href="#isle" transform="translate(221 263) scale(.46)"/><use href="#isle" transform="translate(1161 197) scale(.55)"/></g>
+ <g fill="url(#mist)"><use href="#cloud" transform="translate(-238 364) scale(3.4)"/><use href="#cloud" transform="translate(878 356) scale(3.7)"/></g>
+ <path fill="url(#mist)" d="M0 518h1440v382H0z"/>
+ <g opacity=".92"><use href="#isle" transform="translate(104 481) scale(1.25)"/><use href="#isle" transform="translate(1335 399) scale(.96)"/></g>
+ <g fill="#e6fff7" opacity=".64"><use href="#cloud" transform="translate(-150 595) scale(3)"/><use href="#cloud" transform="translate(1056 544) scale(2.4)"/></g>
+ <path fill="url(#veil)" d="M0 505h1440v395H0z"/>
+</svg>

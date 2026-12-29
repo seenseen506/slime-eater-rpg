@@ -1,0 +1,116 @@
+/* Slime Legacy · title and profile selection */
+.quest.title34 {
+  --forest: #09242a;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  padding: max(22px, env(safe-area-inset-top)) 6vw max(22px, env(safe-area-inset-bottom));
+  background: var(--forest);
+  min-height: 100dvh;
+  color: #fff4d5;
+  font-family: "Noto Sans Thai", sans-serif;
+}
+.quest .switch34 {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.quest .q-panel .switch34 > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  background: #113b3b;
+  border: 1px solid #658880;
+  border-radius: 6px;
+  color: #fff3cc;
+  padding: 4px 9px;
+  font: 600 0.9rem var(--heading);
+  box-shadow: inset 0 -2px #001c225e;
+}
+.quest .q-panel .switch34 > button + button {
+  flex: 1;
+}
+.quest .funds34 {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.quest .funds34 span {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+.quest .funds34 img {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+}
+.quest .payout34 {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0;
+  padding: 12px;
+  color: #ffeab7;
+  text-align: center;
+  background: linear-gradient(115deg, #164c45, #10313a);
+  border-radius: 6px;
+  border-bottom: 3px solid #b68750;
+}
+.quest :is(.summary-card13, .inside6) .payout34 :is(small, strong, b, span) {
+  color: #fff1cc !important;
+}
+.quest .payout34 small {
+  line-height: 1.55;
+  font-size: 0.87rem;
+}
+@media (max-width: 900px), (max-aspect-ratio: 101/100) {
+  .quest.title34 {
+    --scene: clamp(220px, calc(100dvh - 355px), 52dvh);
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--scene) 16px max(18px, env(safe-area-inset-bottom));
+  }
+  .quest.title34 :is(.theatre, .sky-shade) {
+    height: calc(var(--scene) + 35px);
+    width: 100%;
+    inset: 0;
+  }
+  .quest.title34 .sky-shade {
+    background: linear-gradient(#05222b77, transparent 38%, transparent 66%, var(--forest) 100%);
+  }
+  .quest.title34 .backdrop3d {
+    left: 50%;
+    top: 55%;
+    height: 115%;
+    width: 100%;
+  }
+  .quest.title34 .backdrop3d img {
+    width: min(45vw, calc(var(--scene) * 0.52));
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 3/2) {
+  .quest.title34 {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 18px 4vw;
+  }
+  .quest.title34 :is(.theatre, .sky-shade) {
+    width: 54%;
+    height: 100%;
+  }
+  .quest.title34 .sky-shade {
+    background: linear-gradient(90deg, transparent 65%, var(--forest));
+  }
+}

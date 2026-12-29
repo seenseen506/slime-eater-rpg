@@ -1,0 +1,343 @@
+/* The model and controls stay on screen. Only the wardrobe contents scroll on short devices. */
+.quest.studio345[data-path] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(368px, min(42vw, 540px));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  background: #0a2632;
+}
+.mirror345 {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+}
+.quest.studio345 .mirror345 .theatre {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.quest.studio345 canvas {
+  touch-action: none;
+}
+.name345 {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  color: #fff2c3;
+  padding: 5px 14px;
+  max-width: 94%;
+  background: #0a273add;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 2px solid #dcaa63;
+  pointer-events: none;
+  white-space: nowrap;
+  clip-path: var(--cut30);
+}
+.name345 img,
+.villageTitle345 img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.tailor345 {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 12px;
+  padding: max(15px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(15px, env(safe-area-inset-bottom)) 16px;
+  background: linear-gradient(150deg, #15494d, #0c2735 68%);
+  color: #fff1cf;
+  border-left: 2px solid #d69f58;
+}
+.tailor345 header,
+.tailor345 label,
+.quest .honors345 .tabs343,
+.villageTitle345 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tailor345 h1 {
+  font: 700 clamp(1.12rem, 2.2vw, 1.55rem) / 1.4 var(--heading);
+  margin-right: auto;
+  color: #ffe9a1;
+}
+.tailor345 header span {
+  font-size: 0.9rem;
+  color: #99f6da;
+}
+.quest.studio345 :is(button, select),
+.quest.town341 .villageTitle345 button,
+.quest .honors345 select {
+  font:
+    600 0.94rem/1.45 "Noto Sans Thai",
+    sans-serif;
+  min-height: 44px;
+  min-width: 0;
+  color: #f9edce;
+  background: #163746;
+  border: 1px solid #558080;
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.quest.studio345 button[aria-pressed="true"],
+.quest.studio345 button.apply345 {
+  color: #472715;
+  background: linear-gradient(#fff0b5, #edba5c);
+  border-color: #ffefad;
+  box-shadow: inset 0 -3px #a75b24;
+}
+.quest.studio345 :focus-visible {
+  outline: 2px solid #6ceacb;
+  outline-offset: -3px;
+}
+.fitting345 {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  align-content: center;
+  align-content: safe center;
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+.pair345,
+.swatches345,
+.rail345,
+.tailor345 footer {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rail345 {
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+}
+.quest.studio345 .rail345 button {
+  padding: 4px 1px;
+  font-size: 0.87rem;
+}
+.swatches345 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.quest.studio345 .swatches345 button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  padding: 8px 2px;
+  min-height: 98px;
+  background-image: radial-gradient(ellipse at top, #42716e5e, transparent);
+}
+.quest.studio345 .swatches345 button[aria-pressed="true"] {
+  background: linear-gradient(#fff3c5, #ffc96e);
+}
+.swatches345 :is(img, span) {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  line-height: 48px;
+  font-size: 1.9rem;
+}
+.quest.studio345 .swatches345 small {
+  font-size: 0.82rem;
+  color: inherit;
+}
+.tailor345 label select,
+.honors345 select {
+  flex: 1;
+}
+.quest .villageTitle345 {
+  max-width: 96%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.quest.town341 .villageTitle345 button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #153945e8;
+  color: #ffdf93;
+  border-color: #ce9c5a;
+}
+.quest .honors345 select {
+  color: #492918;
+  background: #ffefce;
+  border-color: #a77540;
+}
+.quest .honors345 progress {
+  width: 100%;
+  height: 12px;
+  accent-color: #0e7560;
+}
+.honor345 {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid #b58659;
+  padding-top: 6px;
+  text-align: left;
+}
+.quest .honor345 img {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+.honor345[data-earned="false"] img {
+  filter: saturate(0.28);
+}
+.quest .honors345 small {
+  color: #624332;
+  font-size: 0.88rem;
+}
+.quest .honors345 button {
+  min-height: 44px;
+}
+.quest .guard346 {
+  color: #beefdf;
+}
+@media (max-width: 730px) and (orientation: portrait), (max-width: 530px) {
+  .quest.studio345[data-path] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(144px, 34dvh, 420px) minmax(0, 1fr);
+  }
+  .tailor345 {
+    padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+    gap: 7px;
+    border-left: none;
+    border-top: 2px solid #d69f58;
+  }
+  .fitting345 {
+    gap: 7px;
+  }
+  .name345 {
+    bottom: 3%;
+    font-size: 0.84rem;
+    padding: 3px 9px;
+  }
+  .quest.studio345 .swatches345 button {
+    min-height: 84px;
+    padding: 4px 1px;
+    font-size: 0.87rem;
+  }
+  .swatches345 :is(img, span) {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+  }
+  .quest .villageTitle345 .townName341 {
+    font-size: 1.18rem;
+  }
+  .villageTitle345 .townName341::before,
+  .villageTitle345 .townName341::after {
+    display: none;
+  }
+  .quest.town341 .villageTitle345 button {
+    font-size: 0.85rem;
+    max-width: 52%;
+    padding: 4px;
+  }
+}
+@media (min-aspect-ratio: 21/20) and (max-height: 565px) {
+  .villageTitle345 {
+    grid-area: 1/2;
+    gap: 4px;
+  }
+  .quest .villageTitle345 .townName341 {
+    display: none;
+  }
+  .tailor345 {
+    padding: 6px 10px max(6px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .fitting345 {
+    gap: 6px;
+  }
+}
+.actions345 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: 6px;
+}
+.quest .q-panel .actions345 button.rank343 {
+  justify-content: center;
+  padding: 4px;
+  min-height: 44px;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+.actions345 img {
+  width: 24px;
+  height: 24px;
+}
+.quest .honors345 h3 {
+  margin: 0;
+  padding-right: 44px;
+}
+.quest .honors345 .tabs343 {
+  flex-wrap: wrap;
+}
+.quest .honors345 .tabs343 button {
+  max-width: 45%;
+}
+.quest .honors345 .tabs343 span {
+  min-width: 44px;
+  text-align: center;
+}
+@media (max-width: 420px) {
+  .quest .q-panel .actions345 button.rank343,
+  .quest .q-panel button.rank343 {
+    font-size: 0.84rem;
+    min-height: 44px;
+  }
+  .quest .q-panel button.rank343 {
+    padding: 5px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .quest .villageTitle345 .townName341 {
+    max-width: 52%;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .quest.town341 .hud341 {
+    flex-wrap: wrap;
+  }
+  .quest .honors345 .tabs343 select {
+    font-size: 0.87rem;
+    min-width: 104px;
+    padding: 5px;
+  }
+  .quest .honor345 {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  .quest .honor345 img {
+    width: 32px;
+    height: 32px;
+  }
+  .quest .honor345 button {
+    font-size: 0.84rem;
+    padding: 4px;
+  }
+  .quest .lab344 .samples344 button {
+    min-height: 48px;
+  }
+  .quest .lab344 .summary343 select {
+    min-height: 44px;
+  }
+}
